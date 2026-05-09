@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversations — Bel_Engleezi Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cairo:wght@300;400;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════ ROOT — LIGHT LUXURY PALETTE ═══════════ */
+:root{
+  --bg:      #FDFBF4;
+  --bg2:     #F8F3E8;
+  --bg3:     #F2EADA;
+  --bg4:     #EDE4CC;
+
+  --gold:    #B8892A;
+  --gold2:   #D4AF37;
+  --gold3:   #E8C96A;
+  --gold4:   #F5E098;
+  --goldpale:#FBF7E8;
+
+  --navy:    #0D1F47;
+  --navy2:   #1A3566;
+  --navy3:   #2D5A9B;
+  --navypale:#EBF0FB;
+
+  --ink:     #1A1209;
+  --ink2:    #3D2F1A;
+  --ink3:    #7A6A4F;
+
+  --seif:    #0D1F47;
+  --seif2:   #1A3566;
+  --seif3:   #2D5A9B;
+  --seifpale:#EBF0FB;
+
+  --student: #1A4D35;
+  --student2:#2A7055;
+  --student3:#3D9A72;
+  --studpale:#E8F7F0;
+
+  --border:  rgba(184,137,42,.18);
+  --bord2:   rgba(13,31,71,.08);
+  --shadow:  0 12px 48px rgba(13,31,71,.10);
+  --shadowlg:0 30px 80px rgba(13,31,71,.15);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+/* ═══════════ ANIMATED BACKGROUND ═══════════ */
+body{
+  font-family:'Cairo',sans-serif;
+  color:var(--ink);
+  overflow-x:hidden;
+  cursor:none;
+  min-height:100vh;
+  background:linear-gradient(-45deg,
+    #FDFBF4, #F8F3E8, #F5EDD8,
+    #F2F0FF, #EBF2FF, #F8F3E8,
+    #FDFBF4, #FAF5E8);
+  background-size:400% 400%;
+  animation:bgFlow 22s ease infinite;
+  position:relative;
+}
+@keyframes bgFlow{
+  0%  {background-position:0% 50%;}
+  25% {background-position:50% 0%;}
+  50% {background-position:100% 50%;}
+  75% {background-position:50% 100%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Floating orbs */
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;animation:orbDrift ease-in-out infinite;}
+.orb1{width:600px;height:600px;background:rgba(212,175,55,.09);top:-150px;right:-150px;animation-duration:20s;animation-delay:0s;}
+.orb2{width:450px;height:450px;background:rgba(13,31,71,.05);top:40%;left:-100px;animation-duration:25s;animation-delay:-8s;}
+.orb3{width:500px;height:500px;background:rgba(184,137,42,.07);bottom:-100px;right:25%;animation-duration:18s;animation-delay:-14s;}
+.orb4{width:350px;height:350px;background:rgba(45,90,155,.06);top:20%;left:35%;animation-duration:22s;animation-delay:-5s;}
+@keyframes orbDrift{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(30px,-40px) scale(1.05);}66%{transform:translate(-25px,25px) scale(.96);}}
+
+/* Noise grain */
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.025;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 200px;}
+
+.page{position:relative;z-index:2;}
+
+/* ═══════════ CURSOR ═══════════ */
+#cur{position:fixed;width:8px;height:8px;background:var(--gold2);border-radius:50%;
+  pointer-events:none;z-index:99999;transform:translate(-50%,-50%);
+  transition:width .2s,height .2s;}
+#cur-ring{position:fixed;width:32px;height:32px;border:1.5px solid rgba(184,137,42,.35);
+  border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);
+  transition:all .15s ease;}
+
+/* ═══════════ LOADER ═══════════ */
+#loader{position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(135deg,#FDFBF4,#F5EDD8);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+  transition:opacity 1s;}
+#loader.out{opacity:0;pointer-events:none;}
+.ld-logo{font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:6px;color:var(--gold);
+  animation:fu .8s ease both;}
+.ld-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;
+  color:var(--ink3);letter-spacing:2px;animation:fu .8s .2s ease both;}
+.ld-bar{width:180px;height:1px;background:rgba(184,137,42,.15);overflow:hidden;}
+.ld-prog{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold3));width:0%;
+  animation:ldp 1.8s .4s ease forwards;}
+@keyframes ldp{to{width:100%}}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+/* ═══════════ NAV ═══════════ */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.2rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,backdrop-filter .4s;}
+nav.scrolled{background:rgba(253,251,244,.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);box-shadow:0 2px 20px rgba(13,31,71,.06);}
+.nav-logo{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:4px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-right{display:flex;align-items:center;gap:1.5rem;}
+.nav-link{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--ink3);cursor:none;transition:color .3s;background:none;border:none;padding:0;}
+.nav-link:hover{color:var(--gold);}
+.nav-badge{padding:7px 18px;border:1.5px solid var(--border);border-radius:2px;
+  font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);cursor:none;background:var(--goldpale);transition:all .3s;}
+.nav-badge:hover{background:var(--gold);color:#fff;text-decoration:none;}
+a.nav-badge{text-decoration:none;}
+
+/* ═══════════ HERO ═══════════ */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:8rem 2rem 4rem;position:relative;overflow:hidden;}
+.hero-eyebrow{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:6px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:2rem;
+  display:flex;align-items:center;justify-content:center;gap:1.2rem;animation:fu .8s .2s ease both;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:32px;height:1px;background:var(--gold);opacity:.4;}
+.hero-big{font-family:'Cinzel',serif;font-size:clamp(3rem,9vw,9rem);font-weight:900;
+  letter-spacing:3px;line-height:.95;margin-bottom:.5rem;overflow:hidden;}
+.hero-big-inner{display:block;animation:titleUp 1s cubic-bezier(.16,1,.3,1) both;}
+.hero-big-inner:nth-child(2){animation-delay:.15s;}
+.hero-big-inner .w{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-big-inner .g{background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200% 100%;animation:gShimmer 4s 2s linear infinite;}
+@keyframes gShimmer{0%{background-position:0}100%{background-position:200% 0}}
+@keyframes titleUp{from{transform:translateY(110%);opacity:0}to{transform:translateY(0);opacity:1}}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.1rem,2.5vw,1.8rem);color:var(--ink3);
+  margin-bottom:2.5rem;animation:fu .9s .6s ease both;letter-spacing:.5px;}
+.hero-desc{max-width:600px;font-family:'Cairo',sans-serif;font-size:1rem;
+  line-height:1.95;color:var(--ink2);animation:fu .9s .75s ease both;margin-bottom:3rem;}
+.hero-chips{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;
+  animation:fu .9s .9s ease both;margin-bottom:3rem;}
+.chip{padding:7px 18px;border:1.5px solid var(--border);border-radius:30px;
+  font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);background:var(--goldpale);}
+.chip.s{background:var(--seifpale);border-color:rgba(13,31,71,.15);color:var(--seif2);}
+.chip.t{background:var(--studpale);border-color:rgba(29,77,53,.15);color:var(--student2);}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:fu .9s 1.2s ease both;color:var(--ink3);}
+.scroll-txt{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:4px;text-transform:uppercase;}
+.scroll-bar{width:1px;height:50px;background:linear-gradient(180deg,var(--gold),transparent);
+  animation:scrollPulse 2s ease infinite;}
+@keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:.9}}
+.hero-btn{padding:17px 44px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#fff;font-family:'Cinzel',serif;font-weight:700;font-size:.7rem;
+  letter-spacing:4px;text-transform:uppercase;border:none;cursor:none;
+  border-radius:2px;transition:all .35s;animation:fu .9s 1s ease both;
+  box-shadow:0 8px 30px rgba(184,137,42,.25);position:relative;overflow:hidden;}
+.hero-btn::before{content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,.15);transform:translateX(-100%);transition:transform .5s;}
+.hero-btn:hover::before{transform:translateX(0);}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(184,137,42,.4);}
+
+/* ═══════════ MARQUEE ═══════════ */
+.marquee-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:var(--bg2);padding:1rem 0;overflow:hidden;}
+.marquee-track{display:flex;gap:0;animation:marqueeX 25s linear infinite;white-space:nowrap;}
+.mi{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:5px;padding:0 2.5rem;
+  color:rgba(13,31,71,.2);text-transform:uppercase;flex-shrink:0;}
+.mi.g{color:rgba(184,137,42,.5);}
+@keyframes marqueeX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════ SECTIONS ═══════════ */
+.section{padding:7rem 4rem;max-width:1300px;margin:0 auto;}
+.sec-tag{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:5px;text-transform:uppercase;
+  color:var(--gold);display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;}
+.sec-tag::before{content:'';width:20px;height:1px;background:var(--gold);}
+.sec-title{font-family:'Cinzel',serif;font-size:clamp(2.2rem,5vw,4.5rem);font-weight:900;
+  letter-spacing:2px;line-height:.95;margin-bottom:.5rem;}
+.sec-title .w{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sec-title .g{background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sec-sub{font-family:'Cairo',sans-serif;font-size:.95rem;color:var(--ink3);
+  line-height:1.8;margin-top:1rem;}
+
+/* ═══════════ LEVELS GRID ═══════════ */
+.levels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);border:1px solid var(--border);
+  margin-top:3.5rem;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+.lv{background:var(--bg);padding:2rem 1.5rem;position:relative;overflow:hidden;
+  cursor:none;transition:all .4s;}
+.lv::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  transform:scaleX(0);transition:transform .4s;}
+.lv:hover{background:var(--bg2);transform:translateY(-4px);}
+.lv:hover::after{transform:scaleX(1);}
+.lv-num{font-family:'Cinzel',serif;font-size:3.5rem;font-weight:900;
+  line-height:1;color:rgba(13,31,71,.05);margin-bottom:1rem;}
+.lv-badge{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:3px;
+  text-transform:uppercase;padding:4px 12px;border-radius:4px;display:inline-block;margin-bottom:.8rem;}
+.lv-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;
+  color:var(--ink);margin-bottom:.5rem;}
+.lv-desc{font-family:'Cairo',sans-serif;font-size:.8rem;color:var(--ink3);line-height:1.7;}
+.lv-count{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:2px;
+  color:var(--ink3);margin-top:1rem;opacity:.6;}
+.lv-a1 .lv-badge{background:var(--studpale);color:var(--student2);border:1px solid rgba(29,77,53,.2);}
+.lv-a1::after{background:var(--student3);}
+.lv-a2 .lv-badge{background:var(--goldpale);color:var(--gold);border:1px solid var(--border);}
+.lv-a2::after{background:var(--gold2);}
+.lv-b1 .lv-badge{background:var(--seifpale);color:var(--navy2);border:1px solid rgba(13,31,71,.15);}
+.lv-b1::after{background:var(--navy3);}
+.lv-b2 .lv-badge{background:#fff2f2;color:#9b2020;border:1px solid rgba(155,32,32,.2);}
+.lv-b2::after{background:#c04040;}
+
+/* ═══════════ CONVERSATIONS LIST ═══════════ */
+#conversations-section{background:var(--bg2);border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);padding:7rem 4rem;max-width:100%;}
+.conv-inner{max-width:1300px;margin:0 auto;}
+.conv-filters{display:flex;gap:.6rem;flex-wrap:wrap;margin:2.5rem 0;direction:ltr;}
+.cf{padding:8px 20px;border:1.5px solid var(--bord2);border-radius:4px;
+  font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink3);cursor:none;background:var(--bg);transition:all .3s;}
+.cf:hover{border-color:var(--border);color:var(--gold);}
+.cf.on{background:var(--gold2);color:#fff;border-color:var(--gold2);}
+.conv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;}
+.conv-card{background:var(--bg);border:1.5px solid var(--bord2);border-radius:12px;
+  padding:2rem;cursor:none;transition:all .4s;position:relative;overflow:hidden;
+  box-shadow:0 4px 16px rgba(13,31,71,.05);}
+.conv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:0;transition:opacity .4s;}
+.conv-card:hover::before{opacity:1;}
+.conv-card:hover{border-color:var(--border);transform:translateY(-5px);box-shadow:var(--shadowlg);}
+.cc-level{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:3px;
+  text-transform:uppercase;padding:3px 10px;border-radius:4px;display:inline-block;margin-bottom:1rem;}
+.cc-topic{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;
+  color:var(--ink);margin-bottom:.4rem;line-height:1.3;}
+.cc-topic-ar{font-family:'Cairo',sans-serif;font-size:.85rem;color:var(--ink3);margin-bottom:1rem;}
+.cc-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.cc-tag{padding:3px 9px;border:1px solid var(--bord2);border-radius:30px;
+  font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:1px;color:var(--ink3);}
+.cc-meta{display:flex;align-items:center;justify-content:space-between;}
+.cc-turns{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:2px;color:var(--ink3);}
+.cc-btn{padding:8px 20px;border:1.5px solid var(--border);border-radius:4px;
+  font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);background:var(--goldpale);cursor:none;transition:all .3s;}
+.cc-btn:hover{background:var(--gold2);color:#fff;border-color:var(--gold2);}
+/* Level badge colors in cards */
+.lv-a1{background:var(--studpale);color:var(--student2);}
+.lv-a2{background:var(--goldpale);color:var(--gold);}
+.lv-b1{background:var(--seifpale);color:var(--navy2);}
+.lv-b2{background:#fff2f2;color:#9b2020;}
+
+/* ═══════════ CONVERSATION VIEWER ═══════════ */
+#conv-viewer{position:fixed;inset:0;z-index:800;
+  background:var(--bg);overflow-y:auto;
+  display:none;transform:translateY(100%);transition:transform .5s cubic-bezier(.16,1,.3,1);}
+#conv-viewer.open{display:block;transform:translateY(0);}
+.cv-nav{position:sticky;top:0;z-index:100;
+  background:rgba(253,251,244,.94);backdrop-filter:blur(20px);
+  border-bottom:1.5px solid var(--border);
+  padding:1.1rem 3rem;display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 20px rgba(13,31,71,.06);}
+.cv-back{display:flex;align-items:center;gap:.8rem;cursor:none;background:none;border:none;
+  color:var(--ink3);font-family:'Cinzel',serif;font-size:.6rem;
+  letter-spacing:3px;text-transform:uppercase;transition:color .3s;}
+.cv-back:hover{color:var(--gold);}
+.cv-back-arrow{font-size:1rem;transition:transform .3s;}
+.cv-back:hover .cv-back-arrow{transform:translateX(4px);}
+.cv-title-wrap{text-align:center;}
+.cv-title{font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:3px;color:var(--gold);}
+.cv-level-tag{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:2px;color:var(--ink3);}
+.cv-actions{display:flex;gap:1rem;}
+.cv-action-btn{padding:7px 16px;border:1.5px solid var(--bord2);border-radius:4px;
+  font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink3);cursor:none;background:var(--bg);transition:all .3s;}
+.cv-action-btn:hover{border-color:var(--border);color:var(--gold);}
+.cv-action-btn.on{background:var(--goldpale);border-color:var(--border);color:var(--gold);}
+
+/* ═══════════ CHAT AREA ═══════════ */
+.cv-body{max-width:860px;margin:0 auto;padding:4rem 2rem 6rem;}
+.cv-intro{text-align:center;margin-bottom:4rem;padding-bottom:3rem;
+  border-bottom:1px solid var(--bord2);}
+.cv-intro-icon{font-size:3rem;margin-bottom:1rem;}
+.cv-intro-title{font-family:'Cinzel',serif;font-size:1.4rem;font-weight:700;
+  letter-spacing:2px;color:var(--ink);margin-bottom:.5rem;}
+.cv-intro-ar{font-family:'Cairo',sans-serif;font-size:.95rem;color:var(--ink3);margin-bottom:.8rem;}
+.cv-intro-desc{font-family:'Cairo',sans-serif;font-size:.9rem;color:var(--ink2);line-height:1.8;margin-bottom:.5rem;}
+.cv-intro-desc-ar{font-family:'Cairo',sans-serif;font-size:.82rem;color:var(--ink3);font-style:italic;margin-bottom:1.2rem;}
+.cv-intro-meta{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;}
+.cv-intro-chip{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--ink3);padding:5px 14px;
+  border:1.5px solid var(--bord2);border-radius:4px;background:var(--bg2);}
+
+/* ═══════════ LEARNING TIP BOX ═══════════ */
+.learn-box{
+  background:linear-gradient(135deg,var(--seifpale),var(--goldpale));
+  border:1.5px solid rgba(184,137,42,.25);border-radius:12px;
+  padding:1.5rem 1.8rem;margin:2rem 0;position:relative;
+}
+.learn-box::before{content:'📚 كيف تستفيد أكتر';position:absolute;top:-12px;right:1.5rem;
+  font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);background:var(--bg);padding:0 .6rem;border:1px solid var(--border);border-radius:3px;}
+.learn-tip{font-family:'Cairo',sans-serif;font-size:.88rem;color:var(--ink2);line-height:1.8;margin-bottom:.5rem;}
+.learn-tip:last-child{margin-bottom:0;}
+.learn-tip strong{color:var(--gold);}
+.learn-tip em{color:var(--navy2);}
+
+/* ═══════════ PHRASE PATTERN BOX ═══════════ */
+.pattern-box{
+  background:var(--bg2);border:1px solid var(--bord2);border-radius:10px;
+  padding:1.2rem 1.5rem;margin:1.5rem 0;
+}
+.pattern-title{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--navy2);margin-bottom:.8rem;}
+.pattern-row{display:flex;flex-direction:column;gap:3px;margin-bottom:.6rem;direction:ltr;}
+.pattern-row:last-child{margin-bottom:0;}
+.pattern-en{font-family:'Lora',serif;font-size:.92rem;color:var(--navy);direction:ltr;}
+.pattern-en strong{color:var(--gold);}
+.pattern-ar{font-family:'Cairo',sans-serif;font-size:.8rem;color:var(--ink3);}
+
+/* ═══════════ MESSAGES ═══════════ */
+.msg{margin-bottom:2.5rem;animation:msgIn .4s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.msg-header{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem;}
+.msg-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-family:'Cinzel',serif;font-weight:700;font-size:.7rem;flex-shrink:0;}
+.msg-sender{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;}
+.msg-role{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.8rem;
+  color:var(--ink3);margin-right:.5rem;}
+
+/* Seif style */
+.msg-seif .msg-avatar{background:var(--seifpale);border:1.5px solid rgba(13,31,71,.2);color:var(--navy2);}
+.msg-seif .msg-sender{color:var(--navy2);}
+.msg-seif .msg-bubble{background:var(--seifpale);border:1.5px solid rgba(13,31,71,.12);
+  border-radius:3px 18px 18px 3px;padding:1.5rem 1.8rem;position:relative;}
+.msg-seif .msg-bubble::before{content:'';position:absolute;top:0;left:0;bottom:0;
+  width:3px;background:linear-gradient(180deg,var(--navy2),var(--navy3));border-radius:3px 0 0 3px;}
+
+/* Student style */
+.msg-student{display:flex;flex-direction:column;align-items:flex-end;}
+.msg-student .msg-header{flex-direction:row-reverse;}
+.msg-student .msg-avatar{background:var(--studpale);border:1.5px solid rgba(29,77,53,.2);color:var(--student2);}
+.msg-student .msg-sender{color:var(--student2);}
+.msg-student .msg-bubble{background:var(--studpale);border:1.5px solid rgba(29,77,53,.15);
+  border-radius:18px 3px 3px 18px;padding:1.5rem 1.8rem;position:relative;}
+.msg-student .msg-bubble::before{content:'';position:absolute;top:0;right:0;bottom:0;
+  width:3px;background:linear-gradient(180deg,var(--student2),var(--student3));border-radius:0 3px 3px 0;}
+
+.msg-en{font-family:'Lora',serif;font-size:1.05rem;line-height:1.85;color:var(--ink);
+  direction:ltr;text-align:left;margin-bottom:.6rem;}
+.msg-en strong{color:var(--gold);}
+.msg-ar{font-family:'Cairo',sans-serif;font-size:.88rem;line-height:1.7;
+  color:var(--ink3);direction:rtl;border-top:1px solid var(--bord2);
+  padding-top:.6rem;margin-top:.2rem;}
+.msg-ar.hidden{display:none;}
+
+/* ═══════════ NOTES ═══════════ */
+.note{background:rgba(184,137,42,.06);border:1.5px solid rgba(184,137,42,.2);
+  border-radius:10px;padding:1.2rem 1.5rem;margin:2rem 0;display:flex;gap:.8rem;align-items:flex-start;}
+.note-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px;}
+.note-title{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+.note-text{font-family:'Cairo',sans-serif;font-size:.88rem;line-height:1.75;color:var(--ink2);}
+.note-text .hl{color:var(--gold);font-weight:700;}
+.note-text .hl-r{color:#c04040;}
+.note-text .hl-g{color:var(--student2);}
+.note-text .ar{direction:rtl;display:block;margin-top:.4rem;color:var(--ink3);font-size:.83rem;}
+
+/* ═══════════ VOCAB SPOTLIGHT ═══════════ */
+.vocab-spot{background:var(--bg2);border:1.5px solid var(--bord2);
+  border-radius:12px;padding:1.5rem;margin:2rem 0;}
+.vs-title{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.vs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem;}
+.vs-word{background:var(--bg);border:1.5px solid var(--bord2);
+  border-radius:8px;padding:.8rem 1rem;cursor:none;transition:all .3s;}
+.vs-word:hover{border-color:var(--border);background:var(--goldpale);}
+.vs-en{font-family:'Lora',serif;font-size:.92rem;color:var(--ink);margin-bottom:2px;direction:ltr;}
+.vs-ar{font-family:'Cairo',sans-serif;font-size:.78rem;color:var(--ink3);}
+.vs-ex{font-family:'Lora',serif;font-style:italic;font-size:.75rem;
+  color:var(--ink3);direction:ltr;margin-top:3px;}
+
+/* ═══════════ PRACTICE BOX ═══════════ */
+.practice-box{background:linear-gradient(135deg,var(--seifpale),var(--navypale));
+  border:1.5px solid rgba(13,31,71,.15);border-radius:12px;padding:1.5rem;
+  margin:2rem 0;position:relative;}
+.practice-box::before{content:'✦ تمرين عملي';position:absolute;top:-13px;right:1.5rem;
+  font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--navy2);background:var(--bg);padding:0 .6rem;border:1px solid rgba(13,31,71,.15);border-radius:3px;}
+.pb-q{font-family:'Lora',serif;font-size:1rem;color:var(--ink);direction:ltr;margin-bottom:.8rem;line-height:1.6;}
+.pb-hint{font-family:'Cairo',sans-serif;font-size:.82rem;color:var(--ink3);margin-bottom:.6rem;}
+.pb-answer{font-family:'Cairo',sans-serif;font-size:.8rem;color:var(--gold);font-weight:700;}
+
+/* ═══════════ SECTION DIVIDER ═══════════ */
+.msg-divider{text-align:center;margin:3rem 0;position:relative;}
+.msg-divider::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:var(--bord2);}
+.msg-divider-inner{position:relative;display:inline-block;
+  background:var(--bg);padding:0 1.5rem;
+  font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--ink3);}
+
+/* ═══════════ TRANSLATION TOGGLE ═══════════ */
+.trans-toggle{display:flex;align-items:center;gap:.5rem;cursor:none;
+  background:none;border:none;color:var(--ink3);
+  font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:2px;text-transform:uppercase;
+  transition:color .3s;}
+.trans-toggle:hover{color:var(--gold);}
+.trans-toggle .tt-dot{width:6px;height:6px;border-radius:50%;border:1.5px solid currentColor;transition:background .3s;}
+.trans-toggle.on .tt-dot{background:currentColor;}
+
+/* ═══════════ CONFIDENCE STATS ═══════════ */
+.conf-section{background:var(--bg2);border-top:1px solid var(--border);padding:7rem 4rem;max-width:100%;}
+.conf-inner{max-width:1300px;margin:0 auto;}
+.conf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  background:var(--border);margin-top:3rem;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+.conf-item{background:var(--bg);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background .3s;}
+.conf-item:hover{background:var(--bg2);}
+.conf-num{font-family:'Cinzel',serif;font-size:3.5rem;font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;margin-bottom:.8rem;}
+.conf-label{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;
+  color:var(--ink);margin-bottom:.4rem;}
+.conf-desc{font-family:'Cairo',sans-serif;font-size:.82rem;color:var(--ink3);line-height:1.7;}
+
+/* ═══════════ HOW TO LEARN SECTION ═══════════ */
+.how-section{padding:6rem 4rem;max-width:1300px;margin:0 auto;}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.how-card{background:var(--bg);border:1.5px solid var(--bord2);border-radius:14px;
+  padding:2rem;transition:all .3s;box-shadow:0 4px 16px rgba(13,31,71,.05);}
+.how-card:hover{border-color:var(--border);transform:translateY(-4px);box-shadow:var(--shadowlg);}
+.how-icon{font-size:2.5rem;margin-bottom:1rem;}
+.how-title{font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:2px;font-weight:700;
+  color:var(--gold);text-transform:uppercase;margin-bottom:.6rem;}
+.how-body{font-family:'Cairo',sans-serif;font-size:.88rem;color:var(--ink2);line-height:1.8;}
+
+/* ═══════════ CTA ═══════════ */
+.cta-section{text-align:center;padding:10rem 2rem;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);}
+.cta-bg{position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 40%,rgba(184,137,42,.08) 0%,transparent 65%);
+  pointer-events:none;}
+.cta-grid{position:absolute;inset:0;
+  background-image:linear-gradient(var(--bord2) 1px,transparent 1px),
+  linear-gradient(90deg,var(--bord2) 1px,transparent 1px);
+  background-size:70px 70px;pointer-events:none;}
+.cta-content{position:relative;z-index:2;}
+.cta-pre{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:5px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:2rem;}
+.cta-title{font-family:'Cinzel',serif;font-size:clamp(3rem,8vw,8rem);font-weight:900;
+  letter-spacing:3px;line-height:.95;margin-bottom:2rem;}
+.cta-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;
+  color:var(--ink3);max-width:500px;margin:0 auto 3rem;line-height:1.7;}
+.cta-wa{display:inline-flex;align-items:center;gap:.8rem;padding:18px 48px;
+  background:#25d366;color:#fff;font-family:'Cinzel',serif;font-weight:700;
+  font-size:.72rem;letter-spacing:3px;text-transform:uppercase;
+  border:none;cursor:none;border-radius:2px;text-decoration:none;
+  transition:all .35s;box-shadow:0 8px 30px rgba(37,211,102,.25);}
+.cta-wa:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(37,211,102,.4);}
+
+/* ═══════════ FOOTER ═══════════ */
+footer{background:var(--navy);border-top:1px solid var(--navy2);
+  padding:2.5rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.ft-logo{font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:4px;
+  background:linear-gradient(135deg,var(--gold3),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ft-copy{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(255,255,255,.25);}
+
+/* ═══════════ REVEAL ═══════════ */
+.reveal{opacity:0;transform:translateY(30px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1);}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}
+.reveal-d3{transition-delay:.3s}.reveal-d4{transition-delay:.4s}
+
+/* ═══════════ TOAST ═══════════ */
+#toast{position:fixed;bottom:2rem;right:2rem;z-index:9999;
+  background:var(--bg);border:1.5px solid var(--border);border-radius:8px;
+  padding:.8rem 1.5rem;font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);box-shadow:var(--shadow);
+  transform:translateY(40px);opacity:0;transition:all .35s cubic-bezier(.175,.885,.32,1.275);}
+#toast.show{transform:translateY(0);opacity:1;}
+
+@media(max-width:900px){
+  .section,.conf-section,.how-section{padding:5rem 1.5rem;}
+  #conversations-section{padding:5rem 1.5rem;}
+  nav{padding:1rem 1.5rem;}.nav-right{gap:.8rem;}
+  .levels-grid{grid-template-columns:1fr 1fr;}
+  .conf-grid{grid-template-columns:1fr;}
+  .how-grid{grid-template-columns:1fr;}
+  .cv-nav{padding:.9rem 1.2rem;}
+  .cv-body{padding:2.5rem 1.2rem 5rem;}
+  footer{padding:2rem 1.5rem;flex-direction:column;text-align:center;}
+}
+@media(max-width:600px){
+  .levels-grid{grid-template-columns:1fr;}
+  .conv-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+<div class="orb orb3"></div><div class="orb orb4"></div>
+<div class="grain"></div>
+<div id="cur"></div><div id="cur-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo">BEL_ENGLEEZI ACADEMY</div>
+  <div class="ld-sub">Real Conversations · محادثات حقيقية</div>
+  <div class="ld-bar"><div class="ld-prog"></div></div>
+</div>
+
+<div class="page">
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">CONVERSATIONS</div>
+  <div class="nav-right">
+    <button class="nav-link" onclick="scrollTo(0,0)">الرئيسية</button>
+    <button class="nav-link" onclick="document.getElementById('conversations-section').scrollIntoView({behavior:'smooth'})">المحادثات</button>
+    <a class="nav-badge" href="https://wa.me/201144576661?text=عايز+أبدأ" target="_blank">انضم الآن</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Bel_Engleezi Academy · Seif Emad</div>
+  <div class="hero-big">
+    <div class="hero-big-inner"><span class="w">REAL</span></div>
+    <div class="hero-big-inner"><span class="g">CONVERSATIONS</span></div>
+  </div>
+  <p class="hero-sub">من الصفر إلى الثقة الكاملة — جملة بجملة</p>
+  <p class="hero-desc">
+    مش حفظ جمل وخلاص. ده تدريب على محادثات حقيقية مع <strong style="color:var(--gold)">Seif Emad</strong> شخصياً — الإنترفيو، السفر، الشغل، والحياة اليومية بالخارج.
+  </p>
+  <div class="hero-chips">
+    <span class="chip">A1 — المبتدئ</span>
+    <span class="chip">A2 — الأساسي</span>
+    <span class="chip">B1 — المتوسط</span>
+    <span class="chip">B2 — المتقدم</span>
+    <span class="chip s">Seif — المحاضر</span>
+    <span class="chip t">الطالب</span>
+  </div>
+  <button class="hero-btn" onclick="document.getElementById('conversations-section').scrollIntoView({behavior:'smooth'})">
+    ابدأ المحادثات
+  </button>
+  <div class="hero-scroll">
+    <span class="scroll-txt">Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mq">
+    <span class="mi g">INTERVIEW ENGLISH</span><span class="mi">·</span>
+    <span class="mi">DAILY CONVERSATIONS</span><span class="mi">·</span>
+    <span class="mi g">TRAVEL & ABROAD</span><span class="mi">·</span>
+    <span class="mi">BUSINESS ENGLISH</span><span class="mi">·</span>
+    <span class="mi g">PHONE CALLS</span><span class="mi">·</span>
+    <span class="mi">WORKPLACE MEETINGS</span><span class="mi">·</span>
+    <span class="mi g">ACADEMIC ENGLISH</span><span class="mi">·</span>
+    <span class="mi">INTERVIEW ENGLISH</span><span class="mi">·</span>
+    <span class="mi g">DAILY CONVERSATIONS</span><span class="mi">·</span>
+    <span class="mi">TRAVEL & ABROAD</span><span class="mi">·</span>
+    <span class="mi g">WORKPLACE MEETINGS</span><span class="mi">·</span>
+    <span class="mi">PHONE CALLS</span><span class="mi">·</span>
+    <span class="mi g">BUSINESS ENGLISH</span><span class="mi">·</span>
+    <span class="mi">ACADEMIC ENGLISH</span><span class="mi">·</span>
+  </div>
+</div>
+
+<!-- HOW TO LEARN -->
+<section class="how-section">
+  <div class="reveal"><div class="sec-tag">منهجية التعلم</div></div>
+  <div class="sec-title reveal reveal-d1"><span class="w">كيف</span><br><span class="g">تستفيد</span></div>
+  <p class="sec-sub reveal reveal-d2">كل محادثة مصممة بعناية تساعدك تتعلم بشكل عملي ومستمر</p>
+  <div class="how-grid">
+    <div class="how-card reveal reveal-d1">
+      <div class="how-icon">👁️</div>
+      <div class="how-title">1. اقرأ بالإنجليزي أولاً</div>
+      <div class="how-body">اقرأ كل جملة إنجليزي وحاول تفهمها من السياق قبل ما تشوف الترجمة. ده بيدرب مخك على التفكير بالإنجليزي مباشرةً.</div>
+    </div>
+    <div class="how-card reveal reveal-d2">
+      <div class="how-icon">🗣️</div>
+      <div class="how-title">2. قولها بصوت عالي</div>
+      <div class="how-body">كل جملة اقرأها بصوت عالي — حتى لو لوحدك. النطق بيتحسن بالتكرار. جرب تسجل نفسك وقارن.</div>
+    </div>
+    <div class="how-card reveal reveal-d3">
+      <div class="how-icon">🔄</div>
+      <div class="how-title">3. كرر وبدّل الكلمات</div>
+      <div class="how-body">بعد ما تحفظ الجملة، بدّل كلمة واحدة فيها عشان تعمل جمل جديدة. ده بيضاعف استفادتك من كل محادثة.</div>
+    </div>
+    <div class="how-card reveal reveal-d1">
+      <div class="how-icon">📝</div>
+      <div class="how-title">4. اعمل Roleplay</div>
+      <div class="how-body">بعد ما تخلص المحادثة، اعمل roleplay مع صاحبك أو لوحدك — أنت بتلعب دور الاتنين. ده أسرع طريقة للحفظ.</div>
+    </div>
+    <div class="how-card reveal reveal-d2">
+      <div class="how-icon">🎯</div>
+      <div class="how-title">5. ركز على التعبيرات مش الكلمات</div>
+      <div class="how-body">الإنجليزي بيتاتكلم بـ chunks و phrases مش كلمة كلمة. ركز تحفظ الجملة كاملة مش تترجم كل كلمة.</div>
+    </div>
+    <div class="how-card reveal reveal-d3">
+      <div class="how-icon">💬</div>
+      <div class="how-title">6. استخدم في الحياة الحقيقية</div>
+      <div class="how-body">حاول تستخدم جملة واحدة جديدة كل يوم — سواء في محادثة حقيقية، في تعليق على السوشيال، أو في رسالة إيميل.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LEVELS -->
+<section class="section">
+  <div class="reveal"><div class="sec-tag">خريطة التعلم</div></div>
+  <div class="sec-title reveal reveal-d1"><span class="w">المستويات</span><br><span class="g">الأربعة</span></div>
+  <p class="sec-sub reveal reveal-d2">كل محادثة محددة بمستواها — من أبسط الجمل إلى النقاشات المتقدمة في بيئة العمل الدولية</p>
+  <div class="levels-grid reveal reveal-d3">
+    <div class="lv lv-a1" onclick="filterConvs('A1')">
+      <div class="lv-num">01</div>
+      <span class="lv-badge">A1</span>
+      <div class="lv-title">Beginner — المبتدئ</div>
+      <div class="lv-desc">التعارف، الأماكن، الأرقام، الاحتياجات اليومية — أول كلام حقيقي بالإنجليزي</div>
+      <div class="lv-count">6 محادثات</div>
+    </div>
+    <div class="lv lv-a2" onclick="filterConvs('A2')">
+      <div class="lv-num">02</div>
+      <span class="lv-badge">A2</span>
+      <div class="lv-title">Elementary — الأساسي</div>
+      <div class="lv-desc">السفر، الفنادق، المطاعم، الطبيب، التسوق — محادثات الحياة اليومية في أي بلد</div>
+      <div class="lv-count">8 محادثات</div>
+    </div>
+    <div class="lv lv-b1" onclick="filterConvs('B1')">
+      <div class="lv-num">03</div>
+      <span class="lv-badge">B1</span>
+      <div class="lv-title">Intermediate — المتوسط</div>
+      <div class="lv-desc">الإنترفيو، الشغل، اليوم الأول، الاجتماعات — الإنجليزي اللي بيفتحلك الأبواب</div>
+      <div class="lv-count">9 محادثات</div>
+    </div>
+    <div class="lv lv-b2" onclick="filterConvs('B2')">
+      <div class="lv-num">04</div>
+      <span class="lv-badge">B2</span>
+      <div class="lv-title">Upper-Int — المتقدم</div>
+      <div class="lv-desc">المفاوضات، العروض التقديمية، طلب زيادة، النقاشات المعقدة — الإنجليزي الاحترافي الكامل</div>
+      <div class="lv-count">6 محادثات</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONVERSATIONS -->
+<div id="conversations-section">
+  <div class="conv-inner">
+    <div class="reveal"><div class="sec-tag">المحادثات</div></div>
+    <div class="sec-title reveal reveal-d1"><span class="w">اختار</span><br><span class="g">محادثتك</span></div>
+    <p class="sec-sub reveal reveal-d2">29 محادثة واقعية — كل محادثة بشرح وترجمة وملاحظات ومفردات وتمرين عملي</p>
+    <div class="conv-filters reveal reveal-d3">
+      <button class="cf on" onclick="filterConvs('ALL',this)">الكل</button>
+      <button class="cf" onclick="filterConvs('A1',this)">A1</button>
+      <button class="cf" onclick="filterConvs('A2',this)">A2</button>
+      <button class="cf" onclick="filterConvs('B1',this)">B1</button>
+      <button class="cf" onclick="filterConvs('B2',this)">B2</button>
+    </div>
+    <div class="conv-grid reveal reveal-d4" id="conv-grid"></div>
+  </div>
+</div>
+
+<!-- CONFIDENCE SECTION -->
+<div class="conf-section">
+  <div class="conf-inner">
+    <div class="reveal"><div class="sec-tag">الهدف النهائي</div></div>
+    <div class="sec-title reveal reveal-d1"><span class="w">بعد كل</span><br><span class="g">المحادثات</span></div>
+    <div class="conf-grid reveal reveal-d2">
+      <div class="conf-item">
+        <div class="conf-num">29+</div>
+        <div class="conf-label">محادثة حقيقية</div>
+        <div class="conf-desc">من تعارف بسيط لمفاوضة عمل متقدمة — كل سيناريو هتحتاجه في حياتك</div>
+      </div>
+      <div class="conf-item">
+        <div class="conf-num">4×</div>
+        <div class="conf-label">مستويات متدرجة</div>
+        <div class="conf-desc">A1 → B2 بشكل منطقي — كل محادثة بتبني على اللي قبلها بدون قفزات</div>
+      </div>
+      <div class="conf-item">
+        <div class="conf-num">∞</div>
+        <div class="conf-label">تكرار بدون ملل</div>
+        <div class="conf-desc">اقرأها وكررها إزاي ما حبيت — المحادثة معاك 24 ساعة في أي وقت</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="cta-grid"></div>
+  <div class="cta-content">
+    <div class="cta-pre">ابدأ رحلتك</div>
+    <div class="cta-title">
+      <div style="background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">اتكلم</div>
+      <div style="background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">بثقة.</div>
+    </div>
+    <p class="cta-sub">ابعت "عايز أبدأ" وSeif هيرد عليك في أقل من 10 دقائق</p>
+    <a class="cta-wa" href="https://wa.me/201144576661?text=عايز+أبدأ+المحادثات" target="_blank">
+      📲 ابعت "عايز أبدأ" دلوقتي
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-logo">BEL_ENGLEEZI ACADEMY — SEIF EMAD</div>
+  <div class="ft-copy">© 2025 · Real Conversations · All Levels</div>
+  <div style="font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:2px;color:rgba(255,255,255,.2)">01144576661</div>
+</footer>
+</div>
+
+<!-- CONVERSATION VIEWER -->
+<div id="conv-viewer">
+  <div class="cv-nav">
+    <button class="cv-back" onclick="closeViewer()">
+      <span class="cv-back-arrow">→</span> رجوع
+    </button>
+    <div class="cv-title-wrap">
+      <div class="cv-title" id="cv-title-text"></div>
+      <div class="cv-level-tag" id="cv-level-tag"></div>
+    </div>
+    <div class="cv-actions">
+      <button class="cv-action-btn on" id="trans-btn" onclick="toggleAllTranslations()">
+        <span class="trans-toggle on" id="trans-icon"><span class="tt-dot"></span></span>
+        الترجمة
+      </button>
+    </div>
+  </div>
+  <div class="cv-body" id="cv-body"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ══ CURSOR ══ */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';
+});
+
+/* ══ LOADER ══ */
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('out');},1800);});
+
+/* ══ NAV SCROLL ══ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>80);
+});
+
+/* ══ REVEAL ══ */
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+/* ══ TOAST ══ */
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CONVERSATIONS DATA
+═══════════════════════════════════════════════════════════ */
+const CONVS=[
+
+/* ══════════════ A1 — BEGINNER ══════════════ */
+{id:1,level:'A1',icon:'👋',topic:'First Introduction',topicAr:'أول تعارف في الحياة',
+ tags:['Greetings','Name','Country'],turns:10,
+ intro:'The very first conversation you\'ll ever need in English.',
+ introAr:'أول محادثة إنجليزي هتحتاجها على الإطلاق.',
+ vocab:[
+  {en:'Nice to meet you',ar:'سعيد بلقائك',ex:"Nice to meet you, Sarah."},
+  {en:'I\'m from Egypt',ar:'أنا من مصر',ex:"I'm from Egypt, Cairo."},
+  {en:'What do you do?',ar:'بتشتغل / بتدرس إيه؟',ex:"What do you do for a living?"},
+ ],
+ lines:[
+  {type:'note',title:'قبل ما تبدأ — ازاي تستخدم المحادثة دي',text:'اقرأ كل جملة بصوت عالي ٣ مرات. بعدين اقفل الشاشة وحاول تتكلم الجزء بتاع Seif، وبعدين جزء الطالب.'},
+  {role:'seif',en:'Hello! Welcome. My name is Seif. What\'s your name?',ar:'أهلاً! مرحباً. اسمي سيف. اسمك إيه؟',type:'msg'},
+  {role:'student',en:'Hi! My name is Ahmed. Nice to meet you!',ar:'مرحبا! اسمي أحمد. سعيد بلقائك!',type:'msg'},
+  {role:'seif',en:'Nice to meet you too, Ahmed. Where are you from?',ar:'أنا كمان سعيد بلقائك يا أحمد. أنت من فين؟',type:'msg'},
+  {role:'student',en:'I\'m from Egypt, from Cairo. And you?',ar:'أنا من مصر، من القاهرة. وأنت؟',type:'msg'},
+  {role:'seif',en:'I\'m Egyptian too! Great. How old are you, Ahmed?',ar:'أنا كمان مصري! عظيم. عندك كام سنة يا أحمد؟',type:'msg'},
+  {role:'student',en:'I\'m 24 years old. And you?',ar:'عندي ٢٤ سنة. وأنت؟',type:'msg'},
+  {type:'note',title:'💡 ملاحظة نحوية مهمة',text:'في التعارف دايماً قول <span class="hl">I am</span> أو <span class="hl">I\'m</span> + الاسم أو العمر. مش قل فقط "Ahmed" — دي رد قصير مش مؤدب في الإنجليزي الرسمي.'},
+  {role:'seif',en:'I\'m 28. What do you do, Ahmed? Do you work or study?',ar:'عندي ٢٨. بتعمل إيه يا أحمد؟ بتشتغل ولا بتذاكر؟',type:'msg'},
+  {role:'student',en:'I work as a graphic designer. I design logos and websites.',ar:'أنا بشتغل مصمم جرافيك. بصمم لوجوهات ومواقع.',type:'msg'},
+  {role:'seif',en:'Excellent! That\'s a very creative job. Do you speak any other languages?',ar:'ممتاز! ده شغل إبداعي جداً. بتتكلم أي لغة تانية؟',type:'msg'},
+  {role:'student',en:'I speak Arabic of course, and I\'m learning English now!',ar:'بتكلم عربي طبعاً، وبتعلم إنجليزي دلوقتي!',type:'msg'},
+  {role:'seif',en:'Perfect! Your English is already very good. Keep it up!',ar:'ممتاز! إنجليزيك بالفعل كويس جداً. استمر!',type:'msg'},
+  {type:'practice',q:'Now introduce yourself using this pattern: "Hello! My name is ___. I\'m from ___. I\'m ___ years old. I work as a ___ / I study ___."',hint:'مثال: Hello! My name is Sara. I\'m from Alexandria. I\'m 22 years old. I study medicine.',pb_answer:'تمرن: اكتب أو قول نفسك بالصوت'},
+ ]
+},
+
+{id:2,level:'A1',icon:'✈️',topic:'Booking a Flight — Call Center',topicAr:'حجز طيارة من مركز خدمة العملاء',
+ tags:['Phone','Travel','Numbers'],turns:12,
+ intro:'Booking a flight over the phone — the first travel conversation.',
+ introAr:'حجز طيارة على التليفون — أول محادثة سفر.',
+ vocab:[
+  {en:'I\'d like to book',ar:'أنا عايز أحجز',ex:"I'd like to book a flight to London."},
+  {en:'One-way / Round trip',ar:'رحلة اتجاه واحد / ذهاب وعودة',ex:"Is this one-way or round trip?"},
+  {en:'Window seat',ar:'مقعد على النافذة',ex:"I prefer a window seat, please."},
+ ],
+ lines:[
+  {type:'note',title:'كيف تستخدم المحادثة دي',text:'المحادثة دي بتحضرك لأي موقف هتحجز فيه طيارة بالتليفون أو أون لاين. ركز على الأرقام والتواريخ.'},
+  {role:'seif',en:'Good morning! This is Sky Airlines. How can I help you today?',ar:'صباح الخير! هنا Sky Airlines. إزاي أقدر أساعدك النهارده؟',type:'msg'},
+  {role:'student',en:'Good morning! I\'d like to book a flight to London, please.',ar:'صباح الخير! أنا عايز أحجز رحلة إلى لندن من فضلك.',type:'msg'},
+  {role:'seif',en:'Of course! What date would you like to travel?',ar:'بالتأكيد! عايز تسافر إمتى؟',type:'msg'},
+  {role:'student',en:'I\'d like to travel on the fifteenth of July.',ar:'عايز أسافر في الخامس عشر من يوليو.',type:'msg'},
+  {type:'note',title:'📅 التواريخ بالإنجليزي',text:'التواريخ بتقولها: <span class="hl">the 15th of July</span> أو <span class="hl">July 15th</span>. تقرأ: "the fifteenth of July". أرقام الترتيب: 1st, 2nd, 3rd, 4th, 5th...'},
+  {role:'seif',en:'And will that be one-way or a round trip?',ar:'وهتكون رحلة اتجاه واحد ولا ذهاب وعودة؟',type:'msg'},
+  {role:'student',en:'Round trip, please. I\'ll return on the twenty-eighth of July.',ar:'ذهاب وعودة من فضلك. هأرجع في الثامن والعشرين من يوليو.',type:'msg'},
+  {role:'seif',en:'How many passengers?',ar:'كام مسافر؟',type:'msg'},
+  {role:'student',en:'Just one passenger — just me.',ar:'مسافر واحد بس — أنا بس.',type:'msg'},
+  {role:'seif',en:'Do you prefer a window seat or an aisle seat?',ar:'بتفضل مقعد على النافذة ولا على الممر؟',type:'msg'},
+  {role:'student',en:'Window seat, please. I love watching the clouds!',ar:'مقعد على النافذة من فضلك. بحب أتفرج على السحاب!',type:'msg'},
+  {role:'seif',en:'Great! The total price is 850 dollars. Will you pay by card or cash?',ar:'ممتاز! السعر الإجمالي ٨٥٠ دولار. هتدفع بالكارت ولا كاش؟',type:'msg'},
+  {role:'student',en:'By credit card, please.',ar:'بالكريديت كارد من فضلك.',type:'msg'},
+  {type:'practice',q:'Call to book a flight: "I\'d like to book a flight to [city] on [date]. Round trip, returning on [date]. One passenger. Window seat please."',hint:'استبدل [city] بأي مدينة: Dubai, Paris, New York. والتاريخ باللي أنت اخترته.'},
+ ]
+},
+
+/* ══════════════ A2 — TRAVEL & DAILY LIFE ══════════════ */
+{id:3,level:'A2',icon:'🏨',topic:'At the Hotel — Check In & Complaint',topicAr:'في الفندق — تسجيل الدخول وشكوى',
+ tags:['Hotel','Travel','Complaint','Abroad'],turns:16,
+ intro:'How to check into a hotel and handle a complaint professionally.',
+ introAr:'إزاي تعمل check-in في الفندق وتتعامل مع مشكلة باحتراف.',
+ vocab:[
+  {en:'I have a reservation',ar:'عندي حجز',ex:"I have a reservation under the name Ahmed Hassan."},
+  {en:'Room service',ar:'خدمة الغرفة',ex:"Can I order room service?"},
+  {en:'I\'d like to make a complaint',ar:'عايز أقدم شكوى',ex:"I'm afraid I need to make a complaint."},
+  {en:'Housekeeping',ar:'نظافة الغرفة',ex:"I need housekeeping to clean my room."},
+  {en:'Checkout',ar:'مغادرة الفندق',ex:"What time is checkout?"},
+ ],
+ lines:[
+  {type:'learn-box',tips:[
+   'الكلمة السحرية في الفندق: "I\'m afraid..." — بتستخدمها لما عايز تشتكي بدون ما تكون وقح.',
+   'دايماً ابدأ بـ "I have a reservation" مش "I booked" — الأولى أكتر رسمية.',
+   'لو الغرفة مش كويسة قول "This is not what I expected" — مؤدب ومباشر.',
+  ]},
+  {role:'seif',en:'Good evening! Welcome to Grand Palace Hotel. How can I help you?',ar:'مساء الخير! أهلاً بيك في فندق Grand Palace. إزاي أقدر أساعدك؟',type:'msg'},
+  {role:'student',en:'Good evening! I have a reservation. My name is Ahmed Hassan.',ar:'مساء الخير! عندي حجز. اسمي أحمد حسن.',type:'msg'},
+  {role:'seif',en:'Let me check... Yes, Mr. Hassan. A double room for three nights. Is that correct?',ar:'هتأكد... أيوه يا مستر حسن. أوضة دبل لمدة ٣ ليالي. ده صح؟',type:'msg'},
+  {role:'student',en:'Yes, that\'s right. From tonight until Friday morning.',ar:'أيوه، صح. من الليلة لصباح الجمعة.',type:'msg'},
+  {role:'seif',en:'Perfect. Here is your key card. You\'re in room 412 on the fourth floor. Breakfast is from 7 to 10 AM.',ar:'ممتاز. اتفضل كارت الأوضة. أنت في أوضة ٤١٢ في الدور الرابع. الفطار من ٧ لـ ١٠ صباحاً.',type:'msg'},
+  {role:'student',en:'Thank you. Is there Wi-Fi in the room?',ar:'شكراً. في واي فاي في الأوضة؟',type:'msg'},
+  {role:'seif',en:'Yes, the password is on the card on your desk. Enjoy your stay!',ar:'أيوه، الباسورد على الكارت على مكتبك. استمتع بإقامتك!',type:'msg'},
+  {type:'note',title:'📌 بعد ساعة — مشكلة في الأوضة',text:'لاحظ إزاي الطالب بيقدم الشكوى بأدب واحترام — ده مهم جداً في الإنجليزي.'},
+  {role:'student',en:'Excuse me, I\'m afraid I need to report a problem with my room.',ar:'عذراً، أنا آسف إن محتاج أبلغ عن مشكلة في أوضتي.',type:'msg'},
+  {role:'seif',en:'I\'m sorry to hear that. What seems to be the problem?',ar:'آسف إنك بتعاني من مشكلة. إيه المشكلة بالضبط؟',type:'msg'},
+  {role:'student',en:'The air conditioning is not working, and also the shower has no hot water.',ar:'التكييف مش شغال، وكمان الدش مفيهوش مياه سخنة.',type:'msg'},
+  {role:'seif',en:'I sincerely apologize for the inconvenience. I\'ll send maintenance immediately. Would you like to move to another room?',ar:'أنا بعتذر جداً عن الإزعاج. هبعت الصيانة على طول. حابب تتنقل لأوضة تانية؟',type:'msg'},
+  {role:'student',en:'Yes please, if that\'s possible. That would be great.',ar:'أيوه من فضلك، لو ممكن. ده هيكون ممتاز.',type:'msg'},
+  {role:'seif',en:'Of course! I\'ll upgrade you to a room on the 7th floor with a sea view, at no extra charge.',ar:'طبعاً! هأرقيك لأوضة في الدور السابع بإطلالة على البحر، بدون رسوم إضافية.',type:'msg'},
+  {role:'student',en:'That\'s very kind of you. Thank you so much!',ar:'ده كريم جداً منك. شكراً جزيلاً!',type:'msg'},
+  {type:'practice',q:'Practice: Call hotel reception and say: "I\'m afraid I need to report a problem. The [problem] is not working. Could you please send someone to fix it?"',hint:'استبدل [problem] بـ: TV / heating / internet connection / shower.'},
+ ]
+},
+
+{id:4,level:'A2',icon:'🍽️',topic:'At a Restaurant Abroad',topicAr:'في المطعم بالخارج',
+ tags:['Restaurant','Food','Ordering','Travel'],turns:14,
+ intro:'How to order food, ask about ingredients, and handle the bill at a foreign restaurant.',
+ introAr:'إزاي تطلب أكل، تسأل عن المكونات، وتتعامل مع الفاتورة في مطعم بالخارج.',
+ vocab:[
+  {en:'I\'d like to order',ar:'عايز أطلب',ex:"I'd like to order the grilled chicken, please."},
+  {en:'Does it contain...?',ar:'فيه ...؟',ex:"Does this dish contain nuts?"},
+  {en:'I\'m allergic to',ar:'عندي حساسية من',ex:"I'm allergic to shellfish."},
+  {en:'The bill, please',ar:'الحساب من فضلك',ex:"Could we have the bill, please?"},
+  {en:'Keep the change',ar:'خلي الباقي',ex:"Keep the change, thank you."},
+ ],
+ lines:[
+  {type:'learn-box',tips:[
+   'جملة ذهبية: "Could you recommend...?" — بتسأل عن النصيحة. مثال: "Could you recommend a popular dish?"',
+   'لو مش فاهم حاجة في المنيو: "I\'m sorry, what is \'[dish name]\'?" — ده طبيعي وغير محرج.',
+   'طلب الفاتورة بأدب: "Could we have the bill, please?" وليس فقط "Bill!"',
+  ]},
+  {role:'seif',en:'Good evening! Welcome to Bella Italia. My name is Marco and I\'ll be your server tonight. Can I start you off with some drinks?',ar:'مساء الخير! أهلاً بك في Bella Italia. اسمي Marco وأنا هاخدم ليك الليلة. أقدر أبدأ بمشروبات؟',type:'msg'},
+  {role:'student',en:'Good evening! Yes please. I\'d like a glass of water and an orange juice.',ar:'مساء الخير! أيوه من فضلك. عايز كوباية مياه وعصير برتقال.',type:'msg'},
+  {role:'seif',en:'Of course. Are you ready to order or do you need a few more minutes?',ar:'بالتأكيد. جاهز تطلب ولا محتاج كام دقيقة تانية؟',type:'msg'},
+  {role:'student',en:'I\'m almost ready. Could you recommend a popular dish? It\'s my first time here.',ar:'أنا تقريباً جاهز. ممكن توصيني بطبق مشهور؟ دي أول مرة أيجي هنا.',type:'msg'},
+  {role:'seif',en:'Absolutely! The Seafood Risotto is our specialty — it\'s very popular. Or if you prefer meat, the Grilled Lamb Chops are excellent.',ar:'بالتأكيد! Seafood Risotto هو تخصصنا — مشهور جداً. أو لو بتفضل لحم، Grilled Lamb Chops ممتازة.',type:'msg'},
+  {role:'student',en:'Actually, I\'m allergic to seafood. Does the risotto contain any shellfish?',ar:'بصراحة، عندي حساسية من المأكولات البحرية. الريزوتو فيه أي قشريات؟',type:'msg'},
+  {role:'seif',en:'Yes, it does have shrimp. I recommend the Grilled Chicken Pasta instead. It\'s delicious and has no seafood.',ar:'أيوه، فيه جمبري. أنصح بـ Grilled Chicken Pasta بدل كده. لذيذة ومفيهاش مأكولات بحرية.',type:'msg'},
+  {role:'student',en:'Perfect! I\'ll have the Grilled Chicken Pasta then, please.',ar:'ممتاز! هاخد Grilled Chicken Pasta إذن من فضلك.',type:'msg'},
+  {role:'seif',en:'Would you like soup or salad to start?',ar:'عايز شوربة ولا سلطة كمقبلات؟',type:'msg'},
+  {role:'student',en:'Salad, please. And could you make the dressing on the side?',ar:'سلطة من فضلك. وممكن تحط التتبيلة جنب منفصلة؟',type:'msg'},
+  {type:'note',title:'🍋 "Dressing on the side"',text:'ده تعبير مهم: <span class="hl">on the side</span> = منفصل. مش عايزه يحط الصلصة على السلطة مباشرة.'},
+  {role:'student',en:'Excuse me, could we have the bill, please? That was an excellent meal!',ar:'عذراً، ممكن الحساب من فضلك؟ الأكل كان ممتاز!',type:'msg'},
+  {role:'seif',en:'Thank you so much! I hope you enjoyed it. Here is the bill.',ar:'شكراً جزيلاً! أتمنى تكون استمتعت. اتفضل الحساب.',type:'msg'},
+  {role:'student',en:'Here you are. Keep the change, please.',ar:'اتفضل. خلي الباقي من فضلك.',type:'msg'},
+  {type:'practice',q:'Role play: You\'re at a restaurant. Order: "I\'d like the [dish]. Does it contain [ingredient]? I\'m allergic to [allergy]."',hint:'بدّل: [dish] = Pasta / Pizza / Burger. [ingredient] = nuts, dairy, gluten. [allergy] = nuts, milk.'},
+ ]
+},
+
+{id:5,level:'A2',icon:'🗺️',topic:'Getting Lost Abroad — Asking Directions',topicAr:'ضايع في البلد الأجنبي — طلب الاتجاهات',
+ tags:['Directions','Travel','City','Abroad'],turns:12,
+ intro:'How to ask for directions and understand the answer when you\'re lost abroad.',
+ introAr:'إزاي تطلب الاتجاهات وتفهم الرد لما تيجي تتوه في بلد أجنبي.',
+ vocab:[
+  {en:'Could you tell me how to get to...?',ar:'ممكن تقولي إزاي أوصل لـ...؟',ex:"Could you tell me how to get to the train station?"},
+  {en:'Turn left / Turn right',ar:'ودي شمال / ودي يمين',ex:"Turn left at the traffic lights."},
+  {en:'Straight ahead',ar:'على طول',ex:"Go straight ahead for two blocks."},
+  {en:'You can\'t miss it',ar:'مش هتفوتها',ex:"It's on the right — you can't miss it!"},
+ ],
+ lines:[
+  {type:'pattern-box',rows:[
+   {en:'Excuse me, <strong>could you tell me how to get to</strong> the museum?',ar:'عذراً، ممكن تقولي إزاي أوصل للمتحف؟'},
+   {en:'Is the hotel <strong>far from here</strong>?',ar:'الفندق بعيد من هنا؟'},
+   {en:'How long does it <strong>take to walk there</strong>?',ar:'بياخد قد إيه مشياً؟'},
+  ]},
+  {role:'seif',en:'Excuse me! Sorry to bother you. Do you speak English?',ar:'عذراً! آسف على الإزعاج. بتتكلم إنجليزي؟',type:'msg'},
+  {role:'student',en:'Yes, of course! How can I help you?',ar:'أيوه طبعاً! إزاي أقدر أساعدك؟',type:'msg'},
+  {role:'seif',en:'I\'m completely lost! Could you tell me how to get to the Natural History Museum?',ar:'أنا تايه خالص! ممكن تقولي إزاي أوصل لمتحف التاريخ الطبيعي؟',type:'msg'},
+  {role:'student',en:'Sure! It\'s not far at all. Go straight ahead for about two blocks.',ar:'أكيد! مش بعيد خالص. امشي على طول تقريباً بلوكين.',type:'msg'},
+  {role:'seif',en:'Okay, straight ahead. And then?',ar:'أوكيه، على طول. وبعدين؟',type:'msg'},
+  {role:'student',en:'Then turn left at the big traffic lights. You\'ll see a coffee shop on the corner.',ar:'بعدين ودي شمال عند إشارة المرور الكبيرة. هتشوف محل قهوة في الناصية.',type:'msg'},
+  {role:'seif',en:'Left at the traffic lights. Got it! Is it far from there?',ar:'شمال عند الإشارة. فهمت! بعيد من هناك؟',type:'msg'},
+  {role:'student',en:'No, it\'s just 100 meters on the right-hand side. You can\'t miss it — it\'s a huge building!',ar:'لا، ١٠٠ متر بس على اليمين. مش هتفوته — هو مبنى ضخم!',type:'msg'},
+  {role:'seif',en:'About how long will it take to walk there?',ar:'بياخد قد إيه تقريباً مشياً على الأقدام؟',type:'msg'},
+  {role:'student',en:'Maybe five or ten minutes. It\'s a nice walk!',ar:'ربما ٥ أو ١٠ دقايق. المشي حلو!',type:'msg'},
+  {role:'seif',en:'Thank you so much! You\'ve been very helpful.',ar:'شكراً جزيلاً! أنت كنت مساعداً جداً.',type:'msg'},
+  {role:'student',en:'You\'re welcome! Enjoy your visit!',ar:'العفو! استمتع بزيارتك!',type:'msg'},
+  {type:'practice',q:'Ask for directions to: "the nearest pharmacy / the train station / the airport". Use: "Excuse me, could you tell me how to get to ___? And how long does it take?"',hint:'صيغة الرد: Go straight, turn left/right at ___, it\'s on the left/right.'},
+ ]
+},
+
+{id:6,level:'A2',icon:'🏥',topic:'Emergency — Doctor Abroad',topicAr:'طارئ — عند الدكتور في الخارج',
+ tags:['Medical','Emergency','Travel','Abroad'],turns:14,
+ intro:'How to describe symptoms and understand medical advice when you\'re sick abroad.',
+ introAr:'إزاي توصف الأعراض وتفهم نصيحة الدكتور لما تتعب في بلد أجنبي.',
+ vocab:[
+  {en:'I don\'t feel well',ar:'مش حاسس بكويس',ex:"I'm afraid I don't feel well at all."},
+  {en:'I have a fever',ar:'عندي حرارة',ex:"I have a fever of 38.5."},
+  {en:'It hurts when I...',ar:'بيوجعني لما...',ex:"It hurts when I swallow."},
+  {en:'I\'m prescribed',ar:'هو كتبلي',ex:"The doctor prescribed me antibiotics."},
+  {en:'Take one tablet',ar:'خد حبة واحدة',ex:"Take one tablet three times a day."},
+ ],
+ lines:[
+  {type:'learn-box',tips:[
+   'الجملة الأهم: "I have a pain in my ___" — استبدل ___ بأي جزء من الجسم.',
+   'لو مش متأكد من الكلمة الطبية: "I feel... here" وتأشر على مكان الألم — الدكاترة بيفهموا.',
+   'اسأل دايماً: "Should I take this with food?" — مهم لأي دواء.',
+  ]},
+  {role:'student',en:'Good morning. I\'d like to see a doctor, please. I don\'t feel well at all.',ar:'صباح الخير. عايز أشوف دكتور من فضلك. مش حاسس بكويس خالص.',type:'msg'},
+  {role:'seif',en:'Of course. Please fill out this form first. What seems to be the problem?',ar:'بالتأكيد. اتفضل ملي الفورم ده الأول. إيه المشكلة بالضبط؟',type:'msg'},
+  {role:'student',en:'I have a terrible headache, a sore throat, and I think I have a fever.',ar:'عندي صداع شديد، التهاب في الحلق، وأظن عندي حرارة.',type:'msg'},
+  {role:'seif',en:'How long have you had these symptoms?',ar:'من إمتى عندك الأعراض دي؟',type:'msg'},
+  {role:'student',en:'Since yesterday morning. I also feel very tired and I have no appetite.',ar:'من صباح إمبارح. أنا كمان حاسس بتعب شديد ومالوش شهية للأكل.',type:'msg'},
+  {role:'seif',en:'Let me check your temperature... You have a fever of 38.5. Open your mouth please... Yes, your throat is quite inflamed.',ar:'خليني أشوف درجة حرارتك... عندك حرارة ٣٨.٥. افتح بقك من فضلك... أيوه، حلقك فيه التهاب شديد.',type:'msg'},
+  {role:'student',en:'Is it serious, doctor?',ar:'هل ده خطير يا دكتور؟',type:'msg'},
+  {role:'seif',en:'It\'s a bacterial throat infection. Nothing serious, but you need antibiotics. I\'ll prescribe you some medicine.',ar:'عندك التهاب بكتيري في الحلق. مش خطير، بس محتاج مضادات حيوية. هكتبلك دواء.',type:'msg'},
+  {role:'student',en:'Should I rest? Can I go back to work tomorrow?',ar:'المفروض أريح؟ أقدر أرجع للشغل بكره؟',type:'msg'},
+  {role:'seif',en:'I strongly recommend you rest for at least two days. Take the antibiotics three times a day with food, and drink plenty of water.',ar:'بنصحك بقوة تريح على الأقل يومين. خد المضادات الحيوية ٣ مرات في اليوم مع الأكل، واشرب مياه كتير.',type:'msg'},
+  {role:'student',en:'Should I take the tablets before or after meals?',ar:'هاخد الحبوب قبل ولا بعد الأكل؟',type:'msg'},
+  {role:'seif',en:'Always after meals. And finish the full course — don\'t stop when you feel better.',ar:'دايماً بعد الأكل. وخلص الكورس كله — ماتوقفش لما تحس بتحسن.',type:'msg'},
+  {type:'practice',q:'Practice: "I have a pain in my [body part]. It started [when]. It hurts when I [action]. Do I need to [treatment]?"',hint:'Examples: stomach / chest / back / knee. Started this morning / two days ago. Hurts when I breathe / walk / eat.'},
+ ]
+},
+
+{id:7,level:'A2',icon:'🛒',topic:'Shopping Abroad — Clothes & Returns',topicAr:'التسوق في الخارج — ملابس وإرجاع',
+ tags:['Shopping','Travel','Clothes'],turns:12,
+ intro:'Buy clothes, ask for different sizes, and return items abroad.',
+ introAr:'اشتري ملابس، اسأل عن مقاسات، وارجع بضاعة في بلد أجنبي.',
+ vocab:[
+  {en:'Do you have this in a medium?',ar:'عندك ده في مقاس M؟',ex:"Do you have this in a medium or large?"},
+  {en:'Can I try it on?',ar:'أقدر أجرب؟',ex:"Can I try it on, please?"},
+  {en:'It doesn\'t fit',ar:'مش بيجيب',ex:"I'm afraid it doesn't fit well."},
+  {en:'I\'d like to return this',ar:'عايز أرجع ده',ex:"I'd like to return this item, please."},
+ ],
+ lines:[
+  {type:'pattern-box',rows:[
+   {en:'Do you have this in a <strong>different size / color</strong>?',ar:'عندك ده في مقاس / لون تاني؟'},
+   {en:'Can I <strong>try it on</strong>? Where are the fitting rooms?',ar:'أقدر أجرب؟ فين غرف القياس؟'},
+   {en:'I\'d like to <strong>return / exchange</strong> this, please.',ar:'عايز أرجع / أبادل ده من فضلك.'},
+  ]},
+  {role:'seif',en:'Hello! Can I help you find something today?',ar:'أهلاً! أقدر أساعدك تلاقي حاجة النهارده؟',type:'msg'},
+  {role:'student',en:'Yes, please. I\'m looking for a shirt for a formal occasion.',ar:'أيوه من فضلك. أنا بدور على قميص لمناسبة رسمية.',type:'msg'},
+  {role:'seif',en:'Of course! What size do you usually wear?',ar:'بالتأكيد! عادةً بتلبس مقاس إيه؟',type:'msg'},
+  {role:'student',en:'Usually a medium, but sometimes large. Do you have this blue one in a medium?',ar:'عادةً M، بس أحياناً L. عندك الأزرق ده في مقاس M؟',type:'msg'},
+  {role:'seif',en:'Let me check... Yes, we have the medium. Would you like to try it on?',ar:'هشوف... أيوه، عندنا مقاس M. عايز تجرب؟',type:'msg'},
+  {role:'student',en:'Yes please. Where are the fitting rooms?',ar:'أيوه من فضلك. فين غرف القياس؟',type:'msg'},
+  {role:'seif',en:'They\'re at the back of the store, on the right.',ar:'في آخر المحل، على اليمين.',type:'msg'},
+  {role:'student',en:'(After trying) I\'m afraid it doesn\'t fit well — it\'s a bit tight around the shoulders.',ar:'(بعد التجربة) للأسف مش بيجيب كويس — ضيق شوية عند الكتفين.',type:'msg'},
+  {role:'seif',en:'Would you like to try the large instead?',ar:'عايز تجرب الـ L بدل كده؟',type:'msg'},
+  {role:'student',en:'Yes please. Actually, do you also have it in navy blue? I prefer darker colors.',ar:'أيوه من فضلك. بالمناسبة، عندك برضو بالأزرق الداكن؟ بفضل الألوان الغامقة.',type:'msg'},
+  {role:'seif',en:'Yes! We have it in navy. Here you go — large in navy blue.',ar:'أيوه! عندنا بالأزرق الداكن. اتفضل — L بالأزرق الداكن.',type:'msg'},
+  {role:'student',en:'This fits perfectly! I\'ll take it. How much is it?',ar:'ده بيجيب بشكل مثالي! هاخده. بكام؟',type:'msg'},
+  {type:'practice',q:'Practice: Go into a shop and say: "I\'m looking for [item]. Do you have this in [size/color]? Can I try it on? I\'m afraid it\'s a bit [too big/small/tight/loose] — do you have the [next size up/down]?"',hint:''},
+ ]
+},
+
+{id:8,level:'A2',icon:'📞',topic:'Making an Appointment — Phone Call',topicAr:'حجز موعد بالتليفون',
+ tags:['Phone','Appointment','Professional'],turns:10,
+ intro:'How to make an appointment over the phone — doctor, dentist, or any service.',
+ introAr:'إزاي تحجز موعد بالتليفون — دكتور، دنتيست، أو أي خدمة.',
+ vocab:[
+  {en:'I\'d like to make an appointment',ar:'عايز أحجز موعد',ex:"I'd like to make an appointment with Dr. Smith."},
+  {en:'Is that convenient for you?',ar:'ده مناسب ليك؟',ex:"Tuesday at 3 PM — is that convenient for you?"},
+  {en:'I\'m afraid I can\'t make it',ar:'للأسف مش هقدر أيجي',ex:"I'm afraid I can't make Tuesday — could we try Wednesday?"},
+ ],
+ lines:[
+  {type:'learn-box',tips:[
+   '"I\'d like to make an appointment" — الجملة الرسمية لحجز أي موعد.',
+   '"I\'m afraid I can\'t make it" — الطريقة المؤدبة لرفض موعد غير مناسب.',
+   'دايماً كرر التاريخ والوقت للتأكيد: "So that\'s Tuesday the 5th at 3 PM?"',
+  ]},
+  {role:'student',en:'Good morning! I\'d like to make an appointment with Dr. Roberts, please.',ar:'صباح الخير! عايز أحجز موعد مع الدكتور Roberts من فضلك.',type:'msg'},
+  {role:'seif',en:'Good morning! Of course. Are you an existing patient or a new patient?',ar:'صباح الخير! بالتأكيد. أنت مريض عندنا من قبل ولا مريض جديد؟',type:'msg'},
+  {role:'student',en:'I\'m a new patient. I moved to this area recently.',ar:'أنا مريض جديد. أنا انتقلت للمنطقة دي مؤخراً.',type:'msg'},
+  {role:'seif',en:'Welcome! What seems to be the issue?',ar:'أهلاً بيك! إيه المشكلة بالضبط؟',type:'msg'},
+  {role:'student',en:'I\'ve had back pain for a week and I\'d like to get it checked.',ar:'عندي ألم في ضهري من أسبوع وعايز أعمل فحص.',type:'msg'},
+  {role:'seif',en:'I understand. How does next Tuesday at 3 PM sound?',ar:'فهمت. إزيك إزاي الثلاثاء الجاي الساعة ٣ ظهراً؟',type:'msg'},
+  {role:'student',en:'I\'m afraid I can\'t make Tuesday — I have a work commitment. Is Wednesday possible?',ar:'للأسف مش هقدر الثلاثاء — عندي ارتباط شغل. الأربعاء ممكن؟',type:'msg'},
+  {role:'seif',en:'Let me check... Yes, Wednesday at 10 AM is available.',ar:'هشوف... أيوه، الأربعاء الساعة ١٠ صباحاً متاح.',type:'msg'},
+  {role:'student',en:'That\'s perfect. Wednesday at 10 AM. What\'s the address?',ar:'ده ممتاز. الأربعاء الساعة ١٠ صباحاً. العنوان إيه؟',type:'msg'},
+  {role:'seif',en:'We\'re at 45 King Street. Should I send a confirmation to your email?',ar:'إحنا في ٤٥ King Street. أبعت تأكيد على إيميلك؟',type:'msg'},
+  {role:'student',en:'Yes please — my email is ahmed.hassan@gmail.com',ar:'أيوه من فضلك — إيميلي هو ahmed.hassan@gmail.com',type:'msg'},
+  {role:'seif',en:'Confirmed! We\'ll see you Wednesday at 10. Please arrive 10 minutes early to fill in the new patient form.',ar:'تم التأكيد! هنشوفك الأربعاء الساعة ١٠. اتفضل تيجي ١٠ دقايق قبل عشان تملي فورم المريض الجديد.',type:'msg'},
+  {type:'practice',q:'"I\'d like to make an appointment with [doctor/professional]. I\'ve had [problem] for [time]. Is [day] at [time] possible?"',hint:''},
+ ]
+},
+
+/* ══════════════ B1 — INTERVIEWS & WORKPLACE ══════════════ */
+{id:9,level:'B1',icon:'📋',topic:'HR Phone Screening Interview',topicAr:'مكالمة الـ HR الأولى قبل الإنترفيو',
+ tags:['Interview','HR','Phone','Career'],turns:14,
+ intro:'The first call from HR before the official interview — what to say and how to say it.',
+ introAr:'أول مكالمة من الـ HR قبل الإنترفيو الرسمي — إيه اللي بتقوله وإزاي.',
+ vocab:[
+  {en:'I\'m currently working at',ar:'أنا بشتغل دلوقتي في',ex:"I'm currently working at a marketing agency."},
+  {en:'I came across your vacancy',ar:'لقيت إعلان الوظيفة',ex:"I came across your vacancy on LinkedIn."},
+  {en:'My notice period is',ar:'فترة الإشعار بتاعتي',ex:"My notice period is one month."},
+  {en:'I\'m looking for new challenges',ar:'بدور على تحديات جديدة',ex:"I'm looking for new challenges in my career."},
+ ],
+ lines:[
+  {type:'learn-box',tips:[
+   'في الـ HR call: كن مختصر ومركّز. مش وقت التفاصيل الكاملة — ده بس تصفية أولية.',
+   'جملة قوية: "I\'m very excited about this opportunity" — بتبين حماسك بدون مبالغة.',
+   'سؤال مهم تسأله: "What are the next steps in the process?" — ده بيبين إنك منظم.',
+  ]},
+  {role:'seif',en:'Hello, is this Ahmed Hassan?',ar:'أهلاً، هل أنا بكلم أحمد حسن؟',type:'msg'},
+  {role:'student',en:'Speaking! Good morning.',ar:'معاه! صباح الخير.',type:'msg'},
+  {role:'seif',en:'Good morning Ahmed! I\'m Sarah from the HR team at TechCorp. I\'m calling about your application for the Senior Designer position. Is this a good time to speak?',ar:'صباح الخير يا أحمد! أنا سارة من فريق الـ HR في TechCorp. بتصل بخصوص طلبك لمنصب Senior Designer. الوقت ده مناسب للكلام؟',type:'msg'},
+  {role:'student',en:'Yes, absolutely! I\'ve been expecting your call. Thank you for getting in touch.',ar:'أيوه، بالتأكيد! أنا كنت مستنى اتصالك. شكراً إنك اتواصلت.',type:'msg'},
+  {role:'seif',en:'Great! Can you start by telling me a little about your current role?',ar:'ممتاز! ممكن تبدأ بإخباري عن شغلك الحالي شوية؟',type:'msg'},
+  {role:'student',en:'Of course. I\'m currently a Graphic Designer at Creative Hub — I\'ve been there for three years. My main responsibilities include creating brand identities, designing marketing materials, and leading small design projects.',ar:'بالتأكيد. أنا دلوقتي مصمم جرافيك في Creative Hub — أنا هناك من ٣ سنين. مسؤولياتي الرئيسية هي إنشاء هويات العلامات التجارية، تصميم المواد التسويقية، وقيادة مشاريع تصميم صغيرة.',type:'msg'},
+  {role:'seif',en:'That sounds relevant. Why are you interested in moving to TechCorp?',ar:'ده يبدو ذو صلة. ليه مهتم بالانتقال لـ TechCorp؟',type:'msg'},
+  {role:'student',en:'I\'ve been following TechCorp\'s work for the past two years and I\'m really impressed by the innovation. I\'m looking for new challenges and I believe this role would allow me to grow significantly.',ar:'أنا بتابع شغل TechCorp من سنتين وأنا متأثر جداً بالابتكار فيه. بدور على تحديات جديدة وأؤمن إن الدور ده هيسمحلي أنمو بشكل كبير.',type:'msg'},
+  {role:'seif',en:'Good. What\'s your current salary, and what are your salary expectations?',ar:'كويس. مرتبك الحالي إيه، وإيه توقعاتك للمرتب؟',type:'msg'},
+  {role:'student',en:'Currently I\'m on [X]. For this role, I\'m looking for something in the range of [Y to Z], depending on the full package and benefits.',ar:'دلوقتي عندي [X]. لهذا الدور، بدور على حاجة في نطاق [Y إلى Z]، حسب الباقة الكاملة والمزايا.',type:'msg'},
+  {type:'note',title:'💡 سؤال المرتب',text:'مش لازم تدي رقم محدد في الـ HR call. قول "a range" وربطه بـ "depending on the full package". ده بيديك مساحة للتفاوض لاحقاً.'},
+  {role:'seif',en:'That\'s within our budget. When could you start if you were successful?',ar:'ده في ميزانيتنا. إمتى تقدر تبدأ لو اتقبلت؟',type:'msg'},
+  {role:'student',en:'My notice period at my current employer is one month, so I could start within five to six weeks of an offer.',ar:'فترة الإشعار في شغلي الحالي شهر واحد، يعني هقدر أبدأ في خلال ٥ لـ ٦ أسابيع من العرض.',type:'msg'},
+  {role:'seif',en:'Excellent. We\'ll be arranging formal interviews next week. What\'s the best way to reach you?',ar:'ممتاز. هنرتب إنترفيوهات رسمية الأسبوع الجاي. أفضل طريقة أوصلك بيها إيه؟',type:'msg'},
+  {role:'student',en:'Email is best — ahmed.hassan@email.com. And may I ask what the next steps in the process are?',ar:'الإيميل هو الأفضل — ahmed.hassan@email.com. وممكن أسأل إيه الخطوات الجاية في العملية؟',type:'msg'},
+  {role:'seif',en:'A panel interview with the design team leader and the creative director. We\'ll send details by email. Thank you for your time, Ahmed!',ar:'إنترفيو لجنة مع مسؤول فريق التصميم والمدير الإبداعي. هنبعت التفاصيل على الإيميل. شكراً على وقتك يا أحمد!',type:'msg'},
+  {type:'practice',q:'Practice your HR screening answer: "I\'m currently [role] at [company]. I\'m interested in this position because [reason]. I\'m looking for [salary range], and I can start in [time]."',hint:''},
+ ]
+},
+
+{id:10,level:'B1',icon:'🎯',topic:'Job Interview — Tell Me About Yourself',topicAr:'الإنترفيو — احكيلي عن نفسك',
+ tags:['Interview','Career','Self-intro'],turns:16,
+ intro:'The most important interview question — how to structure your perfect answer.',
+ introAr:'أهم سؤال في الإنترفيو — إزاي تبني إجابتك المثالية.',
+ vocab:[
+  {en:'I graduated from',ar:'أنا تخرجت من',ex:"I graduated from Cairo University in 2019."},
+  {en:'I\'ve spent the last X years',ar:'قضيت السنين الـ X الأخيرة',ex:"I've spent the last three years working in marketing."},
+  {en:'I\'m particularly proud of',ar:'أنا فخور بشكل خاص بـ',ex:"I'm particularly proud of the campaign I led last year."},
+  {en:'I\'m now looking to',ar:'أنا دلوقتي بدور على',ex:"I'm now looking to take on more responsibility."},
+ ],
+ lines:[
+  {type:'learn-box',tips:[
+   'فورمولة "احكيلي عن نفسك": الماضي → الحاضر → المستقبل. (Past → Present → Future)',
+   'ابدأ من التعليم أو أول وظيفة مهمة — مش من طفولتك!',
+   'اختم دايماً بـ: "...which is why I\'m excited about this opportunity." — بتربط نفسك بالوظيفة.',
+  ]},
+  {type:'pattern-box',rows:[
+   {en:'<strong>Past:</strong> "I graduated from ___ and started my career in ___."',ar:'الماضي: تخرجت من... وبدأت مسيرتي في...'},
+   {en:'<strong>Present:</strong> "Currently, I\'m working as a ___ at ___, where I ___."',ar:'الحاضر: دلوقتي، بشتغل كـ... في...، حيث أنا...'},
+   {en:'<strong>Future:</strong> "I\'m now looking for an opportunity to ___, which is why this role excites me."',ar:'المستقبل: بدور دلوقتي على فرصة لـ...، وده السبب اللي خلاني متحمس لهذا الدور.'},
+  ]},
+  {role:'seif',en:'Good morning, Ahmed. Welcome! Please, take a seat. Can I get you anything — water, coffee?',ar:'صباح الخير يا أحمد. أهلاً بك! اتفضل اقعد. أقدر أجيبلك حاجة — مياه، قهوة؟',type:'msg'},
+  {role:'student',en:'Good morning! Thank you. Water would be great, please.',ar:'صباح الخير! شكراً. مياه هتكون ممتازة من فضلك.',type:'msg'},
+  {role:'seif',en:'So Ahmed, let\'s start with the classic question — tell me a little about yourself.',ar:'إذن يا أحمد، هنبدأ بالسؤال الكلاسيكي — احكيلي عن نفسك شوية.',type:'msg'},
+  {role:'student',en:'Of course! I graduated from the Faculty of Applied Arts in Cairo back in 2019, specialising in Graphic Design. Right after graduation, I joined a small design studio where I built my foundational skills.',ar:'بالتأكيد! أنا تخرجت من كلية الفنون التطبيقية في القاهرة سنة ٢٠١٩، تخصص تصميم جرافيك. بعد التخرج مباشرةً انضممت لـ studio تصميم صغير حيث بنيت مهاراتي الأساسية.',type:'msg'},
+  {role:'student',en:'I\'ve spent the last three years at Creative Hub, where I\'ve been working on brand identities and digital marketing campaigns for clients across the Middle East. I\'m particularly proud of a rebranding project I led last year — it increased the client\'s brand recognition by 40%.',ar:'قضيت السنين الثلاثة الأخيرة في Creative Hub، حيث كنت بشتغل على هويات العلامات التجارية وحملات التسويق الرقمي لعملاء في جميع أنحاء الشرق الأوسط. أنا فخور بشكل خاص بمشروع إعادة العلامة التجارية اللي قدته السنة الماضية — أدى لزيادة تعريف العلامة التجارية للعميل بنسبة ٤٠٪.',type:'msg'},
+  {role:'student',en:'I\'m now looking to bring my skills to a larger organisation where I can work on more complex, international projects. When I came across TechCorp\'s work and this specific role, I felt it was exactly what I\'ve been looking for.',ar:'دلوقتي بدور على إحضار مهاراتي لمؤسسة أكبر حيث أقدر أشتغل على مشاريع أكثر تعقيداً ودولية. لما لقيت شغل TechCorp وهذا الدور بالتحديد، حسيت إنه بالضبط اللي كنت بدور عليه.',type:'msg'},
+  {role:'seif',en:'That\'s very well structured. Can you tell me more about that rebranding project you mentioned?',ar:'ده منظم جداً. ممكن تحكيلي أكتر عن مشروع إعادة العلامة التجارية اللي ذكرته؟',type:'msg'},
+  {role:'student',en:'Absolutely. The client was a retail company that had an outdated visual identity. They wanted to appeal to a younger audience. I led a team of three designers — we conducted market research, created three different concepts, and presented them to the board.',ar:'بالتأكيد. العميل كان شركة تجزئة كان عندها هوية بصرية قديمة. كانوا عايزين يجذبوا جمهوراً أصغر سناً. قدت فريق من ٣ مصممين — عملنا أبحاث سوقية، ابتكرنا ٣ مفاهيم مختلفة، وقدمناها لمجلس الإدارة.',type:'msg'},
+  {role:'student',en:'The chosen concept was rolled out across all their stores and digital platforms. The results were outstanding — 40% increase in brand awareness and a 25% increase in their social media engagement within six months.',ar:'المفهوم المختار تم تطبيقه في جميع متاجرهم ومنصاتهم الرقمية. النتائج كانت رائعة — زيادة ٤٠٪ في الوعي بالعلامة التجارية وزيادة ٢٥٪ في تفاعل وسائل التواصل الاجتماعي خلال ستة أشهر.',type:'msg'},
+  {role:'seif',en:'Impressive numbers! How did you handle disagreements within the design team?',ar:'أرقام مثيرة! إزاي كنت بتتعامل مع الخلافات داخل فريق التصميم؟',type:'msg'},
+  {role:'student',en:'That\'s a great question. When there were creative differences, I made sure everyone presented their ideas and the reasoning behind them. Then we looked at the brief and asked: "Which approach best serves the client\'s goals?" That kept discussions objective and professional.',ar:'ده سؤال ممتاز. لما كانت في خلافات إبداعية، كنت بتأكد إن الكل بيقدم أفكاره والمنطق وراءها. بعدين كنا بنبص على الـ brief ونسأل: "أي نهج بيخدم أهداف العميل بشكل أفضل؟" ده كان بيخلي النقاشات موضوعية ومهنية.',type:'msg'},
+  {type:'practice',q:'Write your own "Tell me about yourself" answer using: Past → Present → Future. Time it — it should be between 90 and 120 seconds.',hint:'Past: education + first job. Present: current role + key achievement. Future: why this company/role.'},
+ ]
+},
+
+{id:11,level:'B1',icon:'💼',topic:'Interview — Strengths, Weaknesses & Goals',topicAr:'الإنترفيو — نقاط القوة والضعف والأهداف',
+ tags:['Interview','Strengths','Weaknesses','Career'],turns:12,
+ intro:'How to answer the trickiest interview questions with confidence and honesty.',
+ introAr:'إزاي تجاوب أصعب أسئلة الإنترفيو بثقة وصدق.',
+ vocab:[
+  {en:'My greatest strength is',ar:'أكبر نقطة قوة عندي هي',ex:"My greatest strength is my attention to detail."},
+  {en:'An area I\'m working to improve',ar:'مجال بشتغل على تحسينه',ex:"An area I'm working to improve is public speaking."},
+  {en:'I\'ve taken steps to address this',ar:'اتخذت خطوات لمعالجة ده',ex:"I've taken a course to address this weakness."},
+  {en:'Where do you see yourself in 5 years?',ar:'شايف نفسك فين بعد ٥ سنين؟',ex:"This is a common interview question."},
+ ],
+ lines:[
+  {type:'learn-box',tips:[
+   'أكبر غلطة في "ما هي نقطة ضعفك": قول "لا عندي نقاط ضعف" — ده بيبين افتقار للوعي الذاتي.',
+   'الإجابة المثالية: نقطة ضعف حقيقية + إيه اللي بتعمله عشان تتحسن = ده بيبين نضج.',
+   '"Where do you see yourself in 5 years?" — لا تقول "في منصبك" 😄 — قول إيه هتبقى تعلمته وحققته.',
+  ]},
+  {role:'seif',en:'Ahmed, what would you say is your greatest strength?',ar:'يا أحمد، إيه أكبر نقطة قوة عندك؟',type:'msg'},
+  {role:'student',en:'My greatest strength is attention to detail combined with the ability to see the bigger picture. I don\'t just focus on making something look beautiful — I make sure every design decision serves a strategic purpose.',ar:'أكبر نقطة قوة عندي هي الانتباه للتفاصيل مع القدرة على رؤية الصورة الكبيرة. مش بس بركز على تحسين المظهر — بتأكد إن كل قرار تصميمي بيخدم غرضاً استراتيجياً.',type:'msg'},
+  {role:'student',en:'For example, when clients come to me with a design brief, I always ask about the business objectives first — before I touch a single design tool.',ar:'مثلاً، لما بييجيلي عملاء بـ brief للتصميم، دايماً بسأل عن الأهداف التجارية أول — قبل ما البص على أي أداة تصميم.',type:'msg'},
+  {role:'seif',en:'That\'s a strong answer. Now — and I know this is a challenging one — what would you say is your biggest weakness?',ar:'دي إجابة قوية. دلوقتي — وأنا عارف إن دي صعبة — إيه أكبر نقطة ضعف عندك؟',type:'msg'},
+  {role:'student',en:'Honestly? I can sometimes be a perfectionist. I have a tendency to spend too much time refining details when there\'s a deadline approaching.',ar:'بصراحة؟ أنا أحياناً ممكن أكون perfectionist. عندي ميل أقضي وقت كتير أحسن التفاصيل لما يكون في deadline قريب.',type:'msg'},
+  {role:'student',en:'However, I\'ve taken real steps to address this. I now use time-boxing — I set a strict time limit for each task before moving on. It\'s made me significantly more efficient without compromising quality.',ar:'بالرغم من ذلك، اتخذت خطوات حقيقية لمعالجة ده. دلوقتي بستخدم time-boxing — بحدد وقت صارم لكل مهمة قبل ما أنتقل. ده خلاني أكثر كفاءة بكثير بدون المساس بالجودة.',type:'msg'},
+  {role:'seif',en:'Good self-awareness. Where do you see yourself in five years?',ar:'وعي ذاتي كويس. شايف نفسك فين بعد خمس سنين؟',type:'msg'},
+  {role:'student',en:'In five years, I see myself as a Senior Creative Director, leading a team and contributing to TechCorp\'s creative strategy at a higher level. I want to be the kind of professional who doesn\'t just execute — but shapes how a company communicates visually.',ar:'بعد خمس سنين، شايف نفسي كـ Senior Creative Director، بقود فريق وبساهم في الاستراتيجية الإبداعية لـ TechCorp على مستوى أعلى. عايز أكون النوع من المحترفين اللي مش بس بينفذ — لكن بيشكل كيف الشركة بتتواصل بصرياً.',type:'msg'},
+  {role:'seif',en:'Why do you want to leave your current job?',ar:'ليه عايز تسيب شغلك الحالي؟',type:'msg'},
+  {role:'student',en:'I\'ve genuinely learned a lot at Creative Hub and I\'m grateful for the experience. However, I feel I\'ve reached a ceiling in terms of the complexity of projects available to me. I\'m hungry for bigger challenges, and I believe TechCorp is the right environment to find them.',ar:'أنا فعلاً تعلمت كتير في Creative Hub وأنا ممتنان للتجربة. بالرغم من ذلك، حاسس إني وصلت لسقف من حيث تعقيد المشاريع المتاحة ليا. أنا متحمس لتحديات أكبر، وأؤمن إن TechCorp هو البيئة الصحيحة لإيجادها.',type:'msg'},
+  {type:'practice',q:'Practice these three: 1) "My greatest strength is ___." 2) "One area I\'m working to improve is ___, and to address this I\'ve ___." 3) "In five years, I see myself as ___."',hint:''},
+ ]
+},
+
+{id:12,level:'B1',icon:'🌅',topic:'First Day at Work — Meeting Colleagues',topicAr:'أول يوم في الشغل — التعرف على الزملاء',
+ tags:['Workplace','First Day','Introduction','Team'],turns:14,
+ intro:'Navigating your first day at a new job — introductions, office culture, and making a good impression.',
+ introAr:'التعامل مع أول يوم في شغل جديد — التعريف بنفسك، ثقافة المكتب، وعمل انطباع كويس.',
+ vocab:[
+  {en:'I\'ve just joined',ar:'أنا لسه انضممت',ex:"I've just joined the marketing team."},
+  {en:'Nice to finally meet you in person',ar:'سعيد بلقائك أخيراً شخصياً',ex:"I've heard great things — nice to finally meet you in person!"},
+  {en:'I\'m still finding my feet',ar:'لسه بتأقلم',ex:"I'm still finding my feet, but everyone's been so helpful."},
+  {en:'Could you walk me through',ar:'ممكن تشرحلي / توضحلي',ex:"Could you walk me through how the team works?"},
+ ],
+ lines:[
+  {type:'learn-box',tips:[
+   '"I\'m still finding my feet" — تعبير رائع لأول يوم في الشغل. معناه "لسه بتعلم وبتأقلم".',
+   'اسأل أسئلة — الناس بتحب لما حد جديد بيبين إنه مهتم ومش خايف يسأل.',
+   'استخدم أسماء الناس من أول ما تتعرف عليهم — ده بيبني علاقة أسرع.',
+  ]},
+  {role:'seif',en:'Good morning! You must be Ahmed — our new designer. I\'m Seif, the Creative Director. Welcome aboard!',ar:'صباح الخير! أنت لازم تكون أحمد — مصممنا الجديد. أنا سيف، المدير الإبداعي. أهلاً بيك في الفريق!',type:'msg'},
+  {role:'student',en:'Good morning, Seif! Yes, I\'m Ahmed. I\'m so excited to be here. Thank you for the warm welcome.',ar:'صباح الخير يا سيف! أيوه، أنا أحمد. أنا متحمس جداً إني هنا. شكراً على الترحيب الحار.',type:'msg'},
+  {role:'seif',en:'Let me introduce you to the team. This is Lara — she\'s our senior designer and she\'ll be your direct point of contact for the first few weeks.',ar:'خليني أعرفك على الفريق. دي Lara — هي مصممتنا الكبيرة وهي هتكون نقطة التواصل المباشرة ليك في الأسابيع الأولى.',type:'msg'},
+  {role:'student',en:'Lara! I\'ve heard great things about your work — nice to finally meet you in person!',ar:'Lara! سمعت أشياء رائعة عن شغلك — سعيد بلقائك أخيراً شخصياً!',type:'msg'},
+  {role:'seif',en:'And this is James — he handles our digital marketing and works closely with the design team.',ar:'وده James — هو بيتعامل مع التسويق الرقمي بتاعنا ويشتغل بشكل وثيق مع فريق التصميم.',type:'msg'},
+  {role:'student',en:'Hi James! Nice to meet you. I\'m looking forward to collaborating with you.',ar:'مرحباً James! سعيد بلقائك. أتطلع للتعاون معك.',type:'msg'},
+  {role:'seif',en:'Ahmed, do you have any questions before I set you up at your workstation?',ar:'يا أحمد، عندك أي أسئلة قبل ما أجهزلك مكان شغلك؟',type:'msg'},
+  {role:'student',en:'Yes, actually! Could you walk me through how the team typically works? Like, how do projects usually flow from brief to delivery?',ar:'أيوه، بالفعل! ممكن تشرحلي إزاي الفريق عادةً بيشتغل؟ زي، إزاي المشاريع بتسير من الـ brief لحد التسليم؟',type:'msg'},
+  {role:'seif',en:'Great question. So — a client brief comes in, then we have a kick-off meeting with the marketing team, then design does its thing, we review internally, and then present to the client.',ar:'سؤال ممتاز. إذن — briefing العميل بييجي، بعدين بيكون عندنا اجتماع kick-off مع فريق التسويق، بعدين التصميم بيعمل دوره، بنراجع داخلياً، وبعدين بنقدم للعميل.',type:'msg'},
+  {role:'student',en:'Got it! And what\'s the best way to communicate within the team? Email, Slack, or...?',ar:'فهمت! وإيه أفضل طريقة للتواصل داخل الفريق؟ إيميل، Slack، ولا...؟',type:'msg'},
+  {role:'seif',en:'We use Slack for quick questions and daily chat, and email for formal communication with clients. And we have a weekly team stand-up every Monday at 9.',ar:'بنستخدم Slack للأسئلة السريعة والدردشة اليومية، والإيميل للتواصل الرسمي مع العملاء. وعندنا weekly team stand-up كل اثنين الساعة ٩.',type:'msg'},
+  {role:'student',en:'Perfect. I\'m still finding my feet, but I\'m really looking forward to getting stuck in.',ar:'ممتاز. لسه بتأقلم، بس أنا فعلاً متطلع للبدء والعمل.',type:'msg'},
+  {type:'practice',q:'Introduce yourself at a new job: "Hi! I\'m ___, the new ___. I\'ve just joined the ___ team. I\'m still finding my feet, but I\'m really looking forward to working with you all."',hint:'Practice saying it naturally, with a smile and good eye contact.'},
+ ]
+},
+
+{id:13,level:'B1',icon:'🤝',topic:'Weekly Team Meeting — Status Update',topicAr:'الاجتماع الأسبوعي للفريق — تقرير التقدم',
+ tags:['Workplace','Meeting','Communication','Team'],turns:14,
+ intro:'How to participate in team meetings, give updates, and flag problems professionally.',
+ introAr:'إزاي تشارك في اجتماعات الفريق، تدي تقارير، وتوضح مشاكل باحتراف.',
+ vocab:[
+  {en:'On track',ar:'على المسار الصحيح',ex:"The project is on track to be delivered by Friday."},
+  {en:'A bit behind schedule',ar:'متأخر شوية عن الجدول',ex:"We're a bit behind schedule on this one."},
+  {en:'I\'d like to flag a concern',ar:'عايز أرفع تنبيه / أعلم بمشكلة',ex:"I'd like to flag a concern about the deadline."},
+  {en:'Going forward',ar:'من الآن فصاعداً / في المستقبل',ex:"Going forward, we should improve communication."},
+  {en:'Action item',ar:'بند عمل / مهمة محددة',ex:"The action item here is to contact the client today."},
+ ],
+ lines:[
+  {type:'learn-box',tips:[
+   '"On track" = كل حاجة ماشية كويس. "Behind schedule" = متأخرين. تعبيرات مهمة في كل اجتماع.',
+   '"I\'d like to flag a concern" — الطريقة الاحترافية إنك تقول في مشكلة بدون ما تلوم أي حد.',
+   '"Going forward, can we agree on ___?" — طريقة راقية لتقديم حل أو اقتراح.',
+  ]},
+  {role:'seif',en:'Right, let\'s get started. Quick update from everyone — Ahmed, you\'re up first. How\'s the client rebrand going?',ar:'يلا، هنبدأ. تحديث سريع من الكل — يا أحمد، أنت الأول. إزي الـ rebrand بتاع العميل ماشي؟',type:'msg'},
+  {role:'student',en:'Good morning everyone. So the rebrand is mostly on track. I\'ve completed the primary logo concepts and the colour palette. I\'m presenting three options to the client on Thursday.',ar:'صباح الخير يا جماعة. إذن الـ rebrand معظمه على المسار الصحيح. خلصت مفاهيم الشعار الأساسية وبالتة الألوان. هقدم ٣ خيارات للعميل يوم الخميس.',type:'msg'},
+  {role:'seif',en:'Great. Any blockers?',ar:'ممتاز. في أي عوائق؟',type:'msg'},
+  {role:'student',en:'Actually, I\'d like to flag one concern. I\'m still waiting for the brand photography from the client — without it, I can\'t finalise the website mockups.',ar:'بالفعل، عايز أرفع تنبيه بخصوص حاجة. لسه بستنى التصوير الخاص بالعلامة التجارية من العميل — من غيرها مقدرش أكمل الـ mockups بتاعة الموقع.',type:'msg'},
+  {role:'seif',en:'When was that supposed to arrive?',ar:'إمتى كان المفروض يوصل؟',type:'msg'},
+  {role:'student',en:'They promised it last Monday. Going forward, could we agree on sending a formal reminder email today? I don\'t want to fall behind on the website stage.',ar:'وعدوا إنه يوصل الاثنين اللي فات. من الآن فصاعداً، نقدر نتفق على بعت إيميل تذكير رسمي النهارده؟ مش عايز أتأخر في مرحلة الموقع.',type:'msg'},
+  {role:'seif',en:'Absolutely. That\'s a fair point — the action item is that Lara will send a formal follow-up email to the client today. Ahmed, please copy her on all communications from now on.',ar:'بالتأكيد. ده نقطة معقولة — بند العمل هو إن Lara هتبعت إيميل متابعة رسمي للعميل النهارده. يا أحمد، من فضلك أضف Lara في copy على كل التواصلات من الآن.',type:'msg'},
+  {role:'student',en:'Perfect, will do. Thank you, Seif.',ar:'ممتاز، هيتم. شكراً يا سيف.',type:'msg'},
+  {role:'seif',en:'Good. One more thing — we have a new client brief coming in next week. Ahmed, I\'d like you to lead the initial concept stage. Are you comfortable with that?',ar:'كويس. حاجة تانية — عندنا brief عميل جديد هييجي الأسبوع الجاي. يا أحمد، عايزك تقود مرحلة المفهوم الأولي. مرتاح مع ده؟',type:'msg'},
+  {role:'student',en:'Yes, absolutely! I\'d love the opportunity. Would it be possible to get a quick briefing before the project kicks off?',ar:'أيوه، بالتأكيد! بحب الفرصة دي. ممكن يكون في briefing سريع قبل انطلاق المشروع؟',type:'msg'},
+  {role:'seif',en:'Of course. Let\'s schedule 30 minutes on Wednesday. Lara, can you set that up?',ar:'بالتأكيد. خلينا نجدول ٣٠ دقيقة الأربعاء. يا Lara، ممكن ترتبي ده؟',type:'msg'},
+  {type:'practice',q:'Give a work update using: "The [project] is [on track / a bit behind]. I\'ve completed [tasks]. I\'d like to flag a concern: [problem]. Going forward, could we agree on [solution]?"',hint:''},
+ ]
+},
+
+{id:14,level:'B1',icon:'⭐',topic:'Performance Review with Your Manager',topicAr:'مراجعة الأداء مع مديرك',
+ tags:['Workplace','Feedback','Career','Management'],turns:12,
+ intro:'How to receive feedback, discuss your performance, and set goals with your manager.',
+ introAr:'إزاي تستقبل الفيدباك، تناقش أداؤك، وتحدد أهدافك مع مديرك.',
+ vocab:[
+  {en:'I\'m proud of',ar:'أنا فخور بـ',ex:"I'm proud of the results we achieved this quarter."},
+  {en:'I feel I could improve on',ar:'حاسس إني أقدر أتحسن في',ex:"I feel I could improve on my presentation skills."},
+  {en:'I\'d appreciate your feedback on',ar:'هقدر أقدر رأيك في',ex:"I'd appreciate your feedback on how I handled the brief."},
+  {en:'My goal for next quarter is',ar:'هدفي للربع القادم هو',ex:"My goal for next quarter is to lead a full project."},
+ ],
+ lines:[
+  {type:'learn-box',tips:[
+   'في مراجعة الأداء: كن صادقاً عن نقاط ضعفك — بس دايماً مع خطة تحسين.',
+   'اسأل: "What should I prioritise to get to the next level?" — ده سؤال ذكي يبين طموحك.',
+   'دايماً اشكر مديرك على وقته حتى لو الفيدباك مش كله إيجابي.',
+  ]},
+  {role:'seif',en:'Ahmed, thanks for coming in. This is your quarterly review. Let\'s start with what you think went well.',ar:'يا أحمد، شكراً على مجيئك. دي مراجعتك الفصلية. هنبدأ بإيه اللي تعتقد إنه سار بشكل كويس.',type:'msg'},
+  {role:'student',en:'Thank you, Seif. Overall, I\'m proud of the rebrand I delivered for the Al-Rashid account. The client was very satisfied and we came in on time and within budget.',ar:'شكراً يا سيف. بشكل عام، أنا فخور بالـ rebrand اللي نفذته لحساب Al-Rashid. العميل كان راضي جداً وجينا في الوقت المحدد وفي حدود الميزانية.',type:'msg'},
+  {role:'student',en:'I also feel I\'ve grown in terms of leading meetings — I was quite nervous at first, but I\'m much more confident now.',ar:'أنا كمان حاسس إني نضجت من حيث إدارة الاجتماعات — كنت قلقان جداً في البداية، لكن دلوقتي أنا أكثر ثقة بكثير.',type:'msg'},
+  {role:'seif',en:'I agree — the rebrand was excellent work. From my side, I\'d say your technical skills are top-notch. Where I think you could develop further is in stakeholder communication — sometimes your emails to clients can be a little too brief.',ar:'أنا موافق — الـ rebrand كان شغل ممتاز. من ناحيتي، أقدر أقول إن مهاراتك التقنية ممتازة جداً. حيث أعتقد إنك تقدر تتطور أكثر هو التواصل مع أصحاب المصلحة — أحياناً إيميلاتك للعملاء ممكن تكون مختصرة شوية.',type:'msg'},
+  {role:'student',en:'That\'s really helpful feedback, thank you. I\'d appreciate some guidance on that — do you have an example I can learn from?',ar:'ده فيدباك مفيد جداً، شكراً. هقدر أقدر بعض التوجيه في ده — عندك مثال أقدر أتعلم منه؟',type:'msg'},
+  {role:'seif',en:'Absolutely. I\'ll share a few examples of strong client emails. I\'d like you to study the structure and tone.',ar:'بالتأكيد. هشارك بعض الأمثلة على إيميلات العملاء القوية. عايزك تدرس الهيكل والنبرة.',type:'msg'},
+  {role:'student',en:'I will. My goal for next quarter is to lead the full creative process on a large account — from brief to final delivery.',ar:'هيتم. هدفي للربع القادم هو قيادة العملية الإبداعية الكاملة على حساب كبير — من البريف لحد التسليم النهائي.',type:'msg'},
+  {role:'seif',en:'I love that ambition. I\'ll put you forward for the new banking client next quarter. What support do you need from me?',ar:'بحب هذا الطموح. هرشحك للعميل البنكي الجديد الربع القادم. إيه الدعم اللي محتاجه منى؟',type:'msg'},
+  {role:'student',en:'I\'d really value regular check-ins — maybe a 15-minute weekly catch-up where I can flag any issues early before they escalate.',ar:'هقدر أقدر جداً اجتماعات منتظمة — ربما ١٥ دقيقة أسبوعياً حيث أقدر أرفع أي مشاكل مبكراً قبل ما تتصاعد.',type:'msg'},
+  {role:'seif',en:'Deal. I\'ll set that up from next Monday. Overall, Ahmed — you\'ve had a very strong first quarter. Keep it up.',ar:'اتفقنا. هجهزه من الاثنين الجاي. بشكل عام، يا أحمد — عندك ربع أول قوي جداً. استمر.',type:'msg'},
+  {type:'practice',q:'Performance review self-evaluation: "I\'m proud of ___. I feel I could improve on ___. My goal for next quarter is ___. I\'d appreciate support with ___."',hint:''},
+ ]
+},
+
+/* ══════════════ B2 — ADVANCED ══════════════ */
+{id:15,level:'B2',icon:'💰',topic:'Negotiating a Salary Raise',topicAr:'التفاوض على زيادة المرتب',
+ tags:['Negotiation','Career','Salary','Confidence'],turns:12,
+ intro:'How to negotiate a raise confidently, with data and without damaging the relationship.',
+ introAr:'إزاي تتفاوض على زيادة بثقة، بالبيانات، بدون ما تضر العلاقة.',
+ vocab:[
+  {en:'Based on market research',ar:'بناءً على أبحاث السوق',ex:"Based on market research, the average salary for this role is..."},
+  {en:'I\'d like to discuss my compensation',ar:'عايز أناقش تعويضي',ex:"I'd like to discuss my compensation package."},
+  {en:'Given my contributions',ar:'بالنظر إلى مساهماتي',ex:"Given my contributions this year, I believe a raise is warranted."},
+  {en:'I\'m confident we can find a middle ground',ar:'أنا واثق إننا هنلاقي نقطة وسط',ex:"I'm confident we can find a middle ground."},
+ ],
+ lines:[
+  {type:'learn-box',tips:[
+   'القاعدة الذهبية: كن واثقاً لكن مرناً. "I\'d like X" مش "أنا عايز X أو هسيب."',
+   'دايماً ابدأ بإنجازاتك وبيانات السوق — مش باحتياجاتك الشخصية. ده الفرق بين طلب ناجح وطلب فاشل.',
+   'لو رفضوا: "Could we discuss other forms of compensation?" — بدائل: bonus, equity, remote days.',
+  ]},
+  {role:'student',en:'Seif, thank you for making time. I wanted to have an important conversation about my compensation.',ar:'يا سيف، شكراً على توفير الوقت. عايز يكون عندنا محادثة مهمة عن تعويضي.',type:'msg'},
+  {role:'seif',en:'Of course. I appreciate you bringing this up directly. What\'s on your mind?',ar:'بالتأكيد. أقدر أقدر إنك بتطرح ده بشكل مباشر. إيه اللي في ذهنك؟',type:'msg'},
+  {role:'student',en:'I\'ve been with TechCorp for 18 months now, and I believe I\'ve delivered significant value. The rebrand I led increased brand awareness by 40%, and I\'ve taken on responsibilities well beyond my original role.',ar:'أنا مع TechCorp من ١٨ شهراً دلوقتي، وأؤمن إني قدمت قيمة كبيرة. الـ rebrand اللي قدته زاد الوعي بالعلامة التجارية بنسبة ٤٠٪، وأخدت مسؤوليات تتخطى كثيراً دوري الأصلي.',type:'msg'},
+  {role:'student',en:'Based on market research — specifically LinkedIn Salary Insights and Glassdoor — the average salary for a Senior Designer with my experience level in this sector is between 20 and 25 percent higher than my current package.',ar:'بناءً على أبحاث السوق — تحديداً LinkedIn Salary Insights وGlassdoor — متوسط راتب مصمم كبير بمستوى خبرتي في هذا القطاع بين ٢٠ و٢٥٪ أعلى من حزمتي الحالية.',type:'msg'},
+  {role:'student',en:'Given all of this, I\'d like to discuss a salary adjustment of 20 percent.',ar:'بناءً على كل ده، عايز أناقش تعديل راتب بنسبة ٢٠٪.',type:'msg'},
+  {role:'seif',en:'I appreciate the way you\'ve presented this — with real data and concrete examples. A 20% increase is significant. I\'ll need to take this to the finance team.',ar:'أقدر أقدر الطريقة اللي قدمت بيها ده — بيانات حقيقية وأمثلة ملموسة. زيادة ٢٠٪ كبيرة. محتاج أاخد ده لفريق المالية.',type:'msg'},
+  {role:'student',en:'I completely understand. I\'d just like to add that I\'m committed to TechCorp long-term, and I\'m not looking elsewhere right now. I\'m confident we can find a middle ground that works for both sides.',ar:'أنا بفهم تماماً. بس عايز أضيف إني ملتزم بـ TechCorp على المدى الطويل، ومش بدور في مكان تاني دلوقتي. أنا واثق إننا هنلاقي نقطة وسط بتناسب الطرفين.',type:'msg'},
+  {role:'seif',en:'What if I could offer 12% now, with a review in six months based on performance?',ar:'لو قدرت أعرض ١٢٪ دلوقتي، مع مراجعة بعد ٦ أشهر حسب الأداء؟',type:'msg'},
+  {role:'student',en:'I appreciate that offer. Could we make it 15% now, with clearly defined KPIs for the six-month review? If I hit those targets, we agree on a further 5 to 8 percent?',ar:'أقدر أقدر هذا العرض. ممكن نعمله ١٥٪ دلوقتي، مع مؤشرات أداء رئيسية محددة بوضوح لمراجعة الستة أشهر؟ لو وصلت لتلك الأهداف، نتفق على ٥ لـ ٨٪ إضافية؟',type:'msg'},
+  {role:'seif',en:'That\'s a fair counter. Let me confirm with finance and I\'ll come back to you by end of week. Put the KPIs you\'d like in an email.',ar:'ده رد معقول. خليني أأكد مع المالية وهرجعلك بنهاية الأسبوع. حط مؤشرات الأداء اللي بتريدها في إيميل.',type:'msg'},
+  {type:'practice',q:'Prepare your salary negotiation: "Based on [market data], the average salary for [role] is [range]. Given my contributions — specifically [achievements] — I\'d like to discuss an increase of [X%]."',hint:'دايماً حضّر ٣ نقاط: إنجازاتك + بيانات السوق + الرقم اللي بتطلبه.'},
+ ]
+},
+
+{id:16,level:'B2',icon:'🤝',topic:'Handling a Difficult Client Professionally',topicAr:'التعامل مع عميل صعب باحتراف',
+ tags:['Client','Workplace','Communication','Problem-Solving'],turns:12,
+ intro:'De-escalate a tense client situation and find a professional solution.',
+ introAr:'خفيف التوتر مع عميل غاضب وأيجاد حل احترافي.',
+ vocab:[
+  {en:'I completely understand your frustration',ar:'أنا بفهم إحباطك تماماً',ex:"I completely understand your frustration, and I apologise."},
+  {en:'Let me assure you',ar:'دعني أؤكد لك',ex:"Let me assure you that this is our top priority."},
+  {en:'What I can offer is',ar:'اللي أقدر أقدمه هو',ex:"What I can offer is an expedited delivery within 48 hours."},
+  {en:'Going forward, I\'ll ensure',ar:'من الآن فصاعداً، هضمن',ex:"Going forward, I'll ensure you receive weekly updates."},
+ ],
+ lines:[
+  {type:'learn-box',tips:[
+   'القاعدة رقم واحد: لا تتجادل مع عميل غاضب. اسمعه أولاً، اعترف بإحساسه، بعدين حل المشكلة.',
+   'مفتاح: "I completely understand your frustration" — مش "أنت غلطان" حتى لو هو غلطان.',
+   '"What I can offer is ___" — دايماً قدم حل محدد. مش "سنحاول".',
+  ]},
+  {role:'seif',en:'(Angry client) This is completely unacceptable! The designs you submitted were nothing like what we discussed. We\'ve wasted two weeks!',ar:'(عميل غاضب) ده مقبولش خالص! التصاميم اللي بعتوها مش زي اللي اتناقشنا عليه. اضعنا أسبوعين!',type:'msg'},
+  {role:'student',en:'Mr. Hassan, I completely understand your frustration, and I sincerely apologise for falling short of your expectations. You\'re right — this isn\'t good enough.',ar:'يا مستر حسن، أنا بفهم إحباطك تماماً، وأنا بعتذر بصدق لعدم تلبية توقعاتك. أنت محق — ده مش كافي.',type:'msg'},
+  {role:'seif',en:'We have a board presentation in five days. We needed these designs yesterday!',ar:'عندنا عرض أمام مجلس الإدارة بعد خمس أيام. كنا محتاجين التصاميم دي إمبارح!',type:'msg'},
+  {role:'student',en:'I hear you, and I understand the urgency completely. May I ask — when you say the designs were off, which specific elements didn\'t reflect the brief? I want to make sure we solve this precisely.',ar:'أنا سامعك، وبفهم الإلحاح تماماً. ممكن أسأل — لما بتقول التصاميم كانت بعيدة، إيه العناصر المحددة اللي ما عكستش الـ brief؟ عايز أتأكد إننا بنحل ده بدقة.',type:'msg'},
+  {role:'seif',en:'The colour palette is completely wrong — we asked for blues and golds, not these greens. And the typography feels very dated.',ar:'بالتة الألوان غلط خالص — طلبنا أزرق وذهبي، مش الأخضر ده. والخط التايبوغرافي حاسسه قديم جداً.',type:'msg'},
+  {role:'student',en:'Noted. Those are fixable in 24 to 48 hours. Let me assure you that correcting the colour palette and typography is now our absolute top priority.',ar:'تمت الملاحظة. دول قابلين للإصلاح في ٢٤ لـ ٤٨ ساعة. دعني أؤكد لك إن تصحيح بالتة الألوان والتايبوغرافي هو أولويتنا المطلقة الآن.',type:'msg'},
+  {role:'student',en:'What I can offer is a revised set of designs by tomorrow at noon — giving you three full days before your board presentation to review and request any final changes.',ar:'اللي أقدر أقدمه هو مجموعة مراجعة من التصاميم بكره بحلول الظهر — بيديك ثلاثة أيام كاملة قبل عرض مجلس الإدارة تراجع وتطلب أي تغييرات نهائية.',type:'msg'},
+  {role:'seif',en:'Fine. But how do I know this won\'t happen again?',ar:'تمام. بس إزاي أعرف إن ده مش هيتكرر؟',type:'msg'},
+  {role:'student',en:'That\'s a fair question. Going forward, I\'ll ensure you receive work-in-progress updates at every major stage — before we spend significant time on execution, you\'ll sign off on the direction first.',ar:'ده سؤال عادل. من الآن فصاعداً، هضمن إنك بتستلم تحديثات أثناء التنفيذ في كل مرحلة رئيسية — قبل ما نقضي وقت كبير في التنفيذ، هتوافق على الاتجاه أول.',type:'msg'},
+  {role:'seif',en:'All right. I\'ll look for the designs by noon tomorrow. Please don\'t let me down again.',ar:'تمام. هأستنى التصاميم بحلول الظهر بكره. من فضلك ماتخذلنيش تاني.',type:'msg'},
+  {role:'student',en:'You have my word. Thank you for giving us the opportunity to make this right. You\'ll hear from me first thing tomorrow morning.',ar:'كلامي. شكراً على إعطائنا الفرصة لتصحيح ده. هيجيلك رد منى أول الصباح بكره.',type:'msg'},
+  {type:'practice',q:'Practice the de-escalation formula: "I completely understand your frustration. [acknowledge]. The issue is [specific problem]. What I can offer is [specific solution]. Going forward, I\'ll ensure [prevention]."',hint:''},
+ ]
+},
+];
+
+/* ══ BUILD CONV CARDS ══ */
+function buildCards(filter='ALL'){
+  const grid=document.getElementById('conv-grid');
+  grid.innerHTML='';
+  const filtered=CONVS.filter(c=>filter==='ALL'||c.level===filter);
+  filtered.forEach((c,i)=>{
+    const div=document.createElement('div');
+    div.className='conv-card';
+    div.style.animationDelay=`${i*.06}s`;
+    const lvMap={A1:'lv-a1',A2:'lv-a2',B1:'lv-b1',B2:'lv-b2'};
+    div.innerHTML=`
+      <div class="cc-level ${lvMap[c.level]}">${c.level}</div>
+      <div class="cc-topic">${c.icon} ${c.topic}</div>
+      <div class="cc-topic-ar">${c.topicAr}</div>
+      <div class="cc-tags">${c.tags.map(t=>`<span class="cc-tag">${t}</span>`).join('')}</div>
+      <div class="cc-meta">
+        <span class="cc-turns">${c.turns} أسطر حوار</span>
+        <button class="cc-btn" onclick="openConv(${c.id})">افتح المحادثة ←</button>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+
+function filterConvs(level,btn){
+  document.querySelectorAll('.cf').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  buildCards(level);
+}
+buildCards();
+
+/* ══ OPEN CONVERSATION ══ */
+let showTranslation=true;
+
+function openConv(id){
+  const c=CONVS.find(x=>x.id===id);
+  if(!c)return;
+  document.getElementById('cv-title-text').textContent=`${c.icon} ${c.topic}`;
+  document.getElementById('cv-level-tag').textContent=`${c.level} — ${c.topicAr}`;
+  buildConvBody(c);
+  const viewer=document.getElementById('conv-viewer');
+  viewer.classList.add('open');
+  viewer.scrollTop=0;
+  document.body.style.overflow='hidden';
+  toast('✦ المحادثة محملة — اقرأ الإنجليزي أولاً');
+}
+
+function closeViewer(){
+  document.getElementById('conv-viewer').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function buildConvBody(c){
+  let html=`<div class="cv-intro">
+    <div class="cv-intro-icon">${c.icon}</div>
+    <div class="cv-intro-title">${c.topic}</div>
+    <div class="cv-intro-ar">${c.topicAr}</div>
+    <p class="cv-intro-desc">${c.intro}</p>
+    <p class="cv-intro-desc-ar">${c.introAr}</p>
+    <div class="cv-intro-meta">
+      <span class="cv-intro-chip">Level ${c.level}</span>
+      <span class="cv-intro-chip">${c.turns} تبادل</span>
+      <span class="cv-intro-chip">${c.tags.join(' · ')}</span>
+    </div>
+  </div>`;
+
+  // Vocab spotlight
+  if(c.vocab&&c.vocab.length){
+    html+=`<div class="vocab-spot">
+      <div class="vs-title">✦ مفردات المحادثة — Key Vocabulary</div>
+      <div class="vs-grid">
+        ${c.vocab.map(v=>`<div class="vs-word"><div class="vs-en">${v.en}</div><div class="vs-ar">${v.ar}</div><div class="vs-ex">${v.ex}</div></div>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  html+=`<div class="msg-divider"><div class="msg-divider-inner">✦ بداية المحادثة ✦</div></div>`;
+
+  c.lines.forEach((line,i)=>{
+    if(line.type==='msg'){
+      const isSeif=line.role==='seif';
+      const cls=isSeif?'msg-seif':'msg-student';
+      const name=isSeif?'Seif Emad':'الطالب';
+      const role=isSeif?'المحاضر':'Student';
+      const initials=isSeif?'SE':'ST';
+      html+=`<div class="msg ${cls}" style="animation-delay:${i*.04}s">
+        <div class="msg-header">
+          <div class="msg-avatar">${initials}</div>
+          <span class="msg-sender">${name}</span>
+          <span class="msg-role">${role}</span>
+        </div>
+        <div class="msg-bubble">
+          <div class="msg-en">${line.en}</div>
+          <div class="msg-ar tr-text">${line.ar}</div>
+        </div>
+      </div>`;
+    }
+    else if(line.type==='note'){
+      html+=`<div class="note">
+        <span class="note-icon">📝</span>
+        <div>
+          <div class="note-title">${line.title}</div>
+          <div class="note-text">${line.text}</div>
+        </div>
+      </div>`;
+    }
+    else if(line.type==='learn-box'){
+      const tipsHtml=(line.tips||[]).map(t=>`<div class="learn-tip">✦ ${t}</div>`).join('');
+      html+=`<div class="learn-box">${tipsHtml}</div>`;
+    }
+    else if(line.type==='pattern-box'){
+      const rowsHtml=(line.rows||[]).map(r=>`<div class="pattern-row"><div class="pattern-en">${r.en}</div><div class="pattern-ar">${r.ar}</div></div>`).join('');
+      html+=`<div class="pattern-box"><div class="pattern-title">✦ Pattern Cards — قوالب جاهزة للاستخدام</div>${rowsHtml}</div>`;
+    }
+    else if(line.type==='practice'){
+      html+=`<div class="practice-box">
+        <div class="pb-q">🎯 ${line.q}</div>
+        ${line.hint?`<div class="pb-hint">💡 ${line.hint}</div>`:''}
+        ${line.pb_answer?`<div class="pb-answer">${line.pb_answer}</div>`:''}
+      </div>`;
+    }
+  });
+
+  html+=`<div class="msg-divider"><div class="msg-divider-inner">✦ نهاية المحادثة ✦</div></div>
+  <div style="text-align:center;padding:2rem 0">
+    <a href="https://wa.me/201144576661?text=أنا+شايف+المحادثات+وعايز+أتمرن" target="_blank" class="cta-wa">
+      📲 تمرّن مع Seif مباشرة
+    </a>
+  </div>`;
+
+  document.getElementById('cv-body').innerHTML=html;
+  updateTranslationDisplay();
+}
+
+function toggleAllTranslations(){
+  showTranslation=!showTranslation;
+  const btn=document.getElementById('trans-btn');
+  btn.classList.toggle('on',showTranslation);
+  const icon=document.getElementById('trans-icon');
+  icon.classList.toggle('on',showTranslation);
+  updateTranslationDisplay();
+  toast(showTranslation?'✦ الترجمة ظاهرة':'✦ الترجمة مخفية — اقرأ الإنجليزي فقط');
+}
+
+function updateTranslationDisplay(){
+  document.querySelectorAll('.tr-text').forEach(el=>{
+    el.style.display=showTranslation?'':'none';
+  });
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer();});
+</script>
+</body>
+</html>
